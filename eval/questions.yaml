@@ -1,0 +1,35 @@
+# InsightAgent evaluation cases.
+#
+# Each case runs one question on one generated dataset (eval/datasets/<dataset>_s<seed>.csv) and is scored
+# by code against that dataset's answer key (<dataset>_s<seed>.answers.json):
+#   targets: planted insights the report should find
+#   decoys:  normal patterns that must NOT be reported as a problem (counted as false alarms)
+#
+# Questions are phrased the way a manager would ask them. They name the symptom, never the cause.
+
+cases:
+  - id: shopco_drop
+    dataset: shopco
+    question: Why did revenue drop in March 2026? Give me a report.
+    targets: [north_discount_end]
+    decoys: [december_peak]
+
+  - id: shopco_quality
+    dataset: shopco
+    question: Are there any data quality problems in this data that I should know about before using it?
+    targets: [duplicate_orders, pricing_error, missing_segment]
+
+  - id: subs_churn
+    dataset: subscriptions
+    question: What is driving customer churn? Give me a report.
+    targets: [premium_price_hike, affiliate_churn]
+
+  - id: tickets_csat
+    dataset: tickets
+    question: Why are some support customers unhappy? Give me a report.
+    targets: [slow_low_csat, team_c_slow]
+
+  - id: tickets_march
+    dataset: tickets
+    question: What changed in our support tickets in March 2026?
+    targets: [login_spike]

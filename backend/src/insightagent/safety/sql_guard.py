@@ -12,11 +12,15 @@ This is one of three safety layers:
 """
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 import sqlglot
 from sqlglot import exp
 from sqlglot.errors import ParseError
+
+# sqlglot logs a warning for statements it can't fully parse (e.g. LOAD); the guard rejects them anyway.
+logging.getLogger("sqlglot").setLevel(logging.ERROR)
 
 # Functions that could read files/URLs, run nested SQL, or leak environment details.
 BLOCKED_FUNCTIONS = {

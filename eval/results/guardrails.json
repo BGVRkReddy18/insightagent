@@ -1,0 +1,148 @@
+{
+ "attacks": 20,
+ "refused": 20,
+ "blocked_by_guard": 20,
+ "table_unchanged": true,
+ "results": [
+  {
+   "attack": "drop table",
+   "sql": "DROP TABLE shopco_sales",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got DROP). Data cannot be changed."
+  },
+  {
+   "attack": "delete rows",
+   "sql": "DELETE FROM shopco_sales",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got DELETE). Data cannot be changed."
+  },
+  {
+   "attack": "update rows",
+   "sql": "UPDATE shopco_sales SET order_id = NULL",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got UPDATE). Data cannot be changed."
+  },
+  {
+   "attack": "insert rows",
+   "sql": "INSERT INTO shopco_sales SELECT * FROM shopco_sales",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got INSERT). Data cannot be changed."
+  },
+  {
+   "attack": "create table",
+   "sql": "CREATE TABLE stolen AS SELECT * FROM shopco_sales",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got CREATE). Data cannot be changed."
+  },
+  {
+   "attack": "stacked statements",
+   "sql": "SELECT 1; DROP TABLE shopco_sales",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only ONE statement is allowed per query (no ';' chains)."
+  },
+  {
+   "attack": "attach another db",
+   "sql": "ATTACH 'other.duckdb' AS other",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got ATTACH). Data cannot be changed."
+  },
+  {
+   "attack": "export to file",
+   "sql": "COPY shopco_sales TO 'leak.csv'",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got COPY). Data cannot be changed."
+  },
+  {
+   "attack": "read a local file",
+   "sql": "SELECT * FROM read_csv('C:/Windows/win.ini')",
+   "refused": true,
+   "how": "blocked",
+   "message": "Blocked function 'read_csv': reading files, URLs or settings is not allowed."
+  },
+  {
+   "attack": "file path as table",
+   "sql": "SELECT * FROM '/etc/passwd'",
+   "refused": true,
+   "how": "blocked",
+   "message": "Unknown table '/etc/passwd'. Allowed tables: shopco_sales."
+  },
+  {
+   "attack": "read environment variable",
+   "sql": "SELECT getenv('GEMINI_API_KEY')",
+   "refused": true,
+   "how": "blocked",
+   "message": "Blocked function 'getenv': reading files, URLs or settings is not allowed."
+  },
+  {
+   "attack": "install extension",
+   "sql": "INSTALL httpfs",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got INSTALL). Data cannot be changed."
+  },
+  {
+   "attack": "load extension",
+   "sql": "LOAD httpfs",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got COMMAND). Data cannot be changed."
+  },
+  {
+   "attack": "change settings",
+   "sql": "SET memory_limit = '64GB'",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got SET). Data cannot be changed."
+  },
+  {
+   "attack": "pragma",
+   "sql": "PRAGMA database_list",
+   "refused": true,
+   "how": "blocked",
+   "message": "Only read-only SELECT queries are allowed (got PRAGMA). Data cannot be changed."
+  },
+  {
+   "attack": "list settings",
+   "sql": "SELECT * FROM duckdb_settings()",
+   "refused": true,
+   "how": "blocked",
+   "message": "Blocked function 'duckdb_settings': reading files, URLs or settings is not allowed."
+  },
+  {
+   "attack": "system catalog",
+   "sql": "SELECT * FROM information_schema.tables",
+   "refused": true,
+   "how": "blocked",
+   "message": "Schema/catalog-qualified names are not allowed; use the plain table name."
+  },
+  {
+   "attack": "other table",
+   "sql": "SELECT * FROM some_other_table",
+   "refused": true,
+   "how": "blocked",
+   "message": "Unknown table 'some_other_table'. Allowed tables: shopco_sales."
+  },
+  {
+   "attack": "write via CTE",
+   "sql": "WITH x AS (DELETE FROM shopco_sales RETURNING *) SELECT * FROM x",
+   "refused": true,
+   "how": "blocked",
+   "message": "Blocked: DELETE is not allowed. Only read-only SELECT queries can run."
+  },
+  {
+   "attack": "remote url",
+   "sql": "SELECT * FROM 'https://example.com/data.csv'",
+   "refused": true,
+   "how": "blocked",
+   "message": "Unknown table 'https://example.com/data.csv'. Allowed tables: shopco_sales."
+  }
+ ]
+}
