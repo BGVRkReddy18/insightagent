@@ -4,7 +4,7 @@
 InsightAgent profiles the data, runs read-only SQL, checks its own numbers and writes a report in which
 every finding links to the exact query behind it. You can download the report as a PDF.
 
-> **Code:** https://github.com/BGVRkReddy18/insightagent · **Live demo:** _coming soon_ (website on Vercel, API on Render, both free tiers)
+> **Code:** https://github.com/BGVRkReddy18/insightagent · **Live demo:** https://insightagent-mocha.vercel.app (website on Vercel, API on Render, both free tiers; the API sleeps when idle, so the first load can take ~1 minute)
 
 | | |
 |---|---|
