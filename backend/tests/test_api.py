@@ -77,3 +77,30 @@ def test_parallel_sample_requests_build_each_sample_once(client):
     assert codes == [200] * 4
     for s in client.get("/api/samples").json():
         assert client.get(f"/api/datasets/{s['dataset_id']}/profile").status_code == 200
+
+
+def test_client_ip_ignores_visitor_written_forwarded_entries():
+    from starlette.requests import Request
+
+    from insightagent.api.app import _client_ip
+
+    def req(headers):
+        return Request({"type": "http", "headers": [(k.encode(), v.encode()) for k, v in headers.items()],
+                        "client": ("10.0.0.9", 1234)})
+
+    assert _client_ip(req({"x-forwarded-for": "1.2.3.4, 203.0.113.7"})) == "203.0.113.7"  # faked first entry ignored
+    assert _client_ip(req({"cf-connecting-ip": "198.51.100.2", "x-forwarded-for": "1.2.3.4"})) == "198.51.100.2"
+    assert _client_ip(req({})) == "10.0.0.9"
+
+
+def test_run_refused_up_front_when_ai_is_not_configured(client, monkeypatch):
+    import insightagent.api.runs as runsmod
+    from insightagent.llm.base import LLMError
+
+    def no_key(_s):
+        raise LLMError("GEMINI_API_KEY is not set.")
+
+    monkeypatch.setattr(runsmod, "get_provider", no_key)
+    sample = client.get("/api/samples").json()[0]
+    r = client.post("/api/runs", json={"dataset_id": sample["dataset_id"], "question": "Why did revenue drop?"})
+    assert r.status_code == 503 and "not available" in r.json()["detail"]

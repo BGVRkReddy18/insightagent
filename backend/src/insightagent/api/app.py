@@ -20,9 +20,11 @@ from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
 from insightagent import __version__
+from insightagent.api import runs as runs_module
 from insightagent.api.runs import RunLimitError, RunManager
 from insightagent.config import get_settings
 from insightagent.data.profile import profile_dataset
+from insightagent.llm.base import LLMError
 from insightagent.data.store import (SUPPORTED_EXTENSIONS, DatasetError, get_dataset, ingest_file, list_datasets,
                                      open_readonly)
 from insightagent.report.pdf import build_pdf
@@ -67,8 +69,19 @@ def _profile(ds) -> dict[str, Any]:
 
 
 def _client_ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for", "")
-    return fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown")
+    """Best-effort visitor IP for the per-visitor limit.
+
+    The FIRST X-Forwarded-For entry is written by the visitor and can be faked, so it is not used. A header set
+    by the hosting edge (CF-Connecting-IP) is preferred, else the LAST X-Forwarded-For entry (appended by the
+    nearest proxy). The global daily cap still bounds cost if this is ever bypassed.
+    """
+    edge = request.headers.get("cf-connecting-ip", "").strip()
+    if edge:
+        return edge
+    fwd = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    if fwd:
+        return fwd[-1]
+    return request.client.host if request.client else "unknown"
 
 
 @app.exception_handler(DatasetError)
@@ -132,6 +145,12 @@ class RunRequest(BaseModel):
 @app.post("/api/runs")
 def start_run(body: RunRequest, request: Request) -> dict[str, Any]:
     ds = get_dataset(body.dataset_id)
+    if settings.live_runs_enabled:
+        try:  # refuse up front (and don't use up a daily run) if the AI provider isn't configured
+            runs_module.get_provider(settings)
+        except LLMError as e:
+            raise HTTPException(503, f"Live analysis is not available right now: {e} "
+                                     "You can still watch a recorded run.") from e
     try:
         live = runs.start(ds, body.question, _client_ip(request))
     except RunLimitError as e:
@@ -168,6 +187,10 @@ def get_run(run_id: str) -> dict[str, Any]:
     if live is not None and not live.done:
         return {"id": run_id, "status": "running", "events": live.events}
     rec = runs.load_record(run_id) or _demo_record(run_id)
+    if rec is None and live is not None:  # finished without a saved record (e.g. a setup error)
+        done = next((e for e in reversed(live.events) if e.get("type") == "done"), {})
+        return {"id": run_id, "status": done.get("status", "failed"), "stop_reason": done.get("stop_reason", ""),
+                "error": done.get("error", ""), "events": live.events, "report": None}
     if rec is None:
         raise HTTPException(404, "Run not found.")
     return rec

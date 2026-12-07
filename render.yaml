@@ -1,0 +1,29 @@
+# Render Blueprint for the InsightAgent API (free plan).
+# Secrets are NOT stored here: Render asks for the values marked `sync: false` when you create the service.
+services:
+  - type: web
+    name: insightagent-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false # your Vercel URL, e.g. https://insightagent.vercel.app
+      - key: LIVE_RUNS_ENABLED
+        value: "true"
+      - key: MAX_CONCURRENT_RUNS
+        value: "1"
+      - key: MAX_RUNS_PER_IP_PER_DAY
+        value: "3"
+      - key: MAX_RUNS_PER_DAY
+        value: "6"
+      - key: MAX_LLM_CALLS
+        value: "8"
+      - key: MAX_UPLOAD_MB
+        value: "10"
