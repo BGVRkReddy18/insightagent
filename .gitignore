@@ -33,3 +33,6 @@ next-env.d.ts
 Thumbs.db
 .vscode/
 .idea/
+
+# --- Private working notes (kept local) ---
+/PROJECT_BRIEF.md
