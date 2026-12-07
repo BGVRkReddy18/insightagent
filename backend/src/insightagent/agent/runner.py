@@ -124,7 +124,7 @@ class AnalystAgent:
         st.input_tokens, st.output_tokens = usage.input_tokens, usage.output_tokens
         if turn.model and turn.model != self._rec.model:
             self.emit("model_fallback", {"from": self._rec.model, "to": turn.model,
-                                         "reason": "The main model was overloaded; using the backup model."})
+                                         "reason": "The main model was busy or out of free quota; continuing on a backup model."})
             self._rec.model = turn.model
         self.emit("llm_call", {"n": st.llm_calls, "max": self.s.max_llm_calls, "input_tokens": turn.usage.input_tokens,
                                "output_tokens": turn.usage.output_tokens, "cached": turn.cached,

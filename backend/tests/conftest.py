@@ -24,3 +24,13 @@ def sales_csv(tmp_path):
         encoding="utf-8",
     )
     return p
+
+
+@pytest.fixture(autouse=True)
+def _fresh_quota_registry():
+    """The 'daily quota used up' registry is process-wide; start every test with it empty."""
+    from insightagent.llm import gemini
+
+    gemini._EXHAUSTED.clear()
+    yield
+    gemini._EXHAUSTED.clear()

@@ -43,6 +43,28 @@ def _quota_ids(err: gerrors.APIError) -> list[str]:
     return sorted(set(re.findall(r'"quotaId"\s*:\s*"([^"]+)"', text)))
 
 
+# Models whose free daily quota is used up, with the time (epoch seconds) after which to try them again.
+# Free-tier quotas reset at midnight Pacific time: 07:00 UTC in summer, 08:00 UTC in winter. Using the earlier
+# time is safe: at worst one call finds the model still exhausted and records it again.
+_EXHAUSTED: dict[str, float] = {}
+
+
+def _next_reset(now: float | None = None) -> float:
+    now = time.time() if now is None else now
+    day = 86400.0
+    reset = (now // day) * day + 7 * 3600
+    return reset if reset > now else reset + day
+
+
+def mark_exhausted(model: str, now: float | None = None) -> None:
+    _EXHAUSTED[model] = _next_reset(now)
+
+
+def is_exhausted(model: str, now: float | None = None) -> bool:
+    until = _EXHAUSTED.get(model)
+    return until is not None and (time.time() if now is None else now) < until
+
+
 def _is_daily_quota(err: gerrors.APIError) -> bool:
     """Daily only if every violated quota is a per-day one (a per-minute limit is worth waiting for)."""
     ids = _quota_ids(err)
@@ -71,6 +93,9 @@ class GeminiProvider(LLMProvider):
     def generate(self, contents: list[types.Content], config: types.GenerateContentConfig, model: str | None = None,
                  deadline: float | None = None):
         model = model or self.model
+        if is_exhausted(model):
+            raise QuotaExhaustedError(f"Gemini free-tier daily quota for '{model}' is used up (resets at about "
+                                      "1:30 PM India time).")
         delay = 5.0
         busy_retries = self.max_retries
         for attempt in range(self.max_retries + 1):
@@ -86,6 +111,7 @@ class GeminiProvider(LLMProvider):
                 code = getattr(e, "code", None)
                 if code == 429:
                     if _is_daily_quota(e):
+                        mark_exhausted(model)
                         raise QuotaExhaustedError(
                             f"Gemini free-tier daily quota for '{model}' is used up ({', '.join(_quota_ids(e)) or 'per day'}). "
                             "It resets at midnight Pacific Time (about 1:30 PM India time)."
@@ -146,23 +172,7 @@ class _GeminiSession(ChatSession):
         try:
             resp = self.p.generate(self.history, config, self.model, self.deadline)
         except (ModelBusyError, QuotaExhaustedError) as first_err:
-            first_call = not any(c.role == "model" for c in self.history)
-            backups = [m for m in self.p.fallback_models if m != self.model] if first_call else []
-            if not backups:
-                raise
-            resp, last = None, first_err
-            for m in backups:
-                try:
-                    resp = self.p.generate(self.history, config, m, self.deadline)
-                    self.model = m
-                    break
-                except (ModelBusyError, QuotaExhaustedError) as e:
-                    last = e
-            if resp is None:
-                if isinstance(last, QuotaExhaustedError):
-                    raise QuotaExhaustedError("The free daily Gemini quota is used up for all configured models "
-                                              "(it resets at about 1:30 PM India time).") from last
-                raise last
+            resp = self._switch_model(config, first_err)
         cand = (resp.candidates or [None])[0]
         if cand is None or cand.content is None:
             reason = getattr(cand, "finish_reason", None) if cand else getattr(resp, "prompt_feedback", None)
@@ -182,6 +192,38 @@ class _GeminiSession(ChatSession):
         return LLMTurn(text="\n".join(texts).strip(), tool_calls=calls, usage=usage,
                        stop_reason=str(getattr(cand, "finish_reason", "") or ""), model=self.model)
 
+    def _switch_model(self, config: types.GenerateContentConfig, first_err: LLMError):
+        """The current model is overloaded or out of quota: continue on another configured model.
+
+        On the first call the history is just the question, so it is sent as is. Mid-run, Gemini's hidden
+        thought signatures belong to the old model and a different model may reject them, so the backup gets
+        a plain-text record of everything so far (one user message) and continues from there."""
+        candidates = [m for m in [self.p.model, *self.p.fallback_models]
+                      if m != self.model and not is_exhausted(m)]
+        candidates = list(dict.fromkeys(candidates))
+        if not candidates:  # nothing else to try: keep the specific message (it names the model)
+            raise first_err
+        first_call = not any(c.role == "model" for c in self.history)
+        history = self.history if first_call else [_handoff(self.history)]
+        last: LLMError = first_err
+        for m in candidates:
+            try:
+                resp = self.p.generate(history, config, m, self.deadline)
+            except (ModelBusyError, QuotaExhaustedError) as e:
+                last = e
+                continue
+            except LLMError as e:  # e.g. the backup rejected the conversation: report the original problem
+                raise self._final_error(first_err) from e
+            self.model, self.history = m, list(history)
+            return resp
+        raise self._final_error(last)
+
+    def _final_error(self, err: LLMError) -> LLMError:
+        if isinstance(err, QuotaExhaustedError):
+            return QuotaExhaustedError("The free daily Gemini quota is used up for all configured models "
+                                       "(it resets at about 1:30 PM India time).")
+        return err
+
     def send_user(self, text: str) -> LLMTurn:
         self.history.append(types.Content(role="user", parts=[types.Part.from_text(text=text)]))
         return self._call()
@@ -194,3 +236,26 @@ class _GeminiSession(ChatSession):
                                                            id=None if r.call_id.startswith("call_") else r.call_id))
         self.history.append(types.Content(role="user", parts=parts))
         return self._call(final_only)
+
+
+HANDOFF_NOTE = ("The steps below were already carried out by another AI model, which had to stop (busy or out of "
+                "quota). Here is the complete record, including every tool result. Continue the same task from where "
+                "it stopped: do not repeat queries whose results are shown; call the tools as needed.")
+
+
+def _handoff(history: list[types.Content]) -> types.Content:
+    """Flatten a Gemini conversation into one plain-text user message (no thought signatures)."""
+    lines = [HANDOFF_NOTE, ""]
+    for c in history:
+        for part in c.parts or []:
+            if getattr(part, "thought", False):
+                continue
+            if part.function_call:
+                fc = part.function_call
+                lines.append(f"ASSISTANT called {fc.name}({json.dumps(dict(fc.args or {}), default=str)})")
+            elif part.function_response:
+                fr = part.function_response
+                lines.append(f"TOOL RESULT for {fr.name}: {json.dumps(fr.response, default=str)}")
+            elif part.text:
+                lines.append(f"{'USER' if c.role == 'user' else 'ASSISTANT'}: {part.text}")
+    return types.Content(role="user", parts=[types.Part.from_text(text="\n".join(lines))])

@@ -152,17 +152,59 @@ def test_cache_miss_goes_live_with_full_history(tmp_path):
     assert fake2.sessions[0].seen[0] == ("user", "q")
 
 
-def test_gemini_overloaded_model_falls_back_on_first_call_only():
+def test_gemini_overloaded_model_falls_back_and_errors_when_all_are_busy():
     sleeps = []
     busy = gerrors.ServerError(503, {"error": {"code": 503, "message": "high demand", "status": "UNAVAILABLE"}})
-    p = _gemini([busy] * 4 + [_resp(fn=("run_sql", {"sql": "SELECT 1"}))] + [busy] * 4, sleeps)
+    p = _gemini([busy] * 4 + [_resp(fn=("run_sql", {"sql": "SELECT 1"}))] + [busy] * 8, sleeps)
     p.model, p.fallback_models = "big", ["small"]
     s = p.start("s", TOOLS)
     t = s.send_user("x")
     assert t.model == "small" and p.client.models.models == ["big"] * 4 + ["small"]
     assert sleeps == [3.0, 6.0, 12.0]
-    with pytest.raises(LLMError, match="overloaded"):  # mid-run: no switching, clear error
+    with pytest.raises(LLMError, match="overloaded"):  # mid-run: tries the other model too, then a clear error
         s.send_tool_results([ToolResult(t.tool_calls[0].id, "run_sql", "r")])
+    assert p.client.models.models[-8:] == ["small"] * 4 + ["big"] * 4
+
+
+def test_gemini_mid_run_quota_hands_over_a_plain_text_record():
+    sleeps = []
+    p = _gemini([_resp(fn=("run_sql", {"sql": "SELECT 42"})), _err(429, "q", DAILY),
+                 _resp(fn=("run_sql", {"sql": "SELECT 43"})), _resp(text="done")], sleeps)
+    p.model, p.fallback_models = "a", ["b"]
+    s = p.start("s", TOOLS)
+    t1 = s.send_user("Why did revenue drop?")
+    t2 = s.send_tool_results([ToolResult(t1.tool_calls[0].id, "run_sql", "Q1 result: 42")])
+    assert t2.model == "b" and p.client.models.models == ["a", "a", "b"]
+    # the backup got ONE plain-text user message with the whole record (no function-call parts / signatures)
+    handed = s.history[0]
+    assert handed.role == "user" and len(handed.parts) == 1 and handed.parts[0].function_call is None
+    text = handed.parts[0].text
+    assert "Why did revenue drop?" in text and "SELECT 42" in text and "Q1 result: 42" in text
+    s.send_tool_results([ToolResult(t2.tool_calls[0].id, "run_sql", "r2")])
+    assert p.client.models.models[-1] == "b"  # stays on the backup
+
+
+def test_gemini_remembers_exhausted_models_until_reset():
+    from insightagent.llm import gemini
+
+    sleeps = []
+    p = _gemini([_err(429, "q", DAILY), _resp(text="ok"), _resp(text="ok again")], sleeps)
+    p.model, p.fallback_models = "a", ["b"]
+    assert p.start("s", []).send_user("x").model == "b"
+    assert p.start("s", []).send_user("y").model == "b"  # next run skips "a" without calling it
+    assert p.client.models.models == ["a", "b", "b"]
+    assert gemini.is_exhausted("a") and not gemini.is_exhausted("b")
+    # reset at 07:00 UTC: just before -> same day, just after -> next day
+    assert gemini._next_reset(6 * 3600) == 7 * 3600
+    assert gemini._next_reset(8 * 3600) == 86400 + 7 * 3600
+
+
+def test_gemini_all_models_out_of_quota_is_one_clear_message():
+    sleeps = []
+    p = _gemini([_err(429, "q", DAILY), _err(429, "q", DAILY)], sleeps)
+    p.model, p.fallback_models = "a", ["b"]
+    with pytest.raises(QuotaExhaustedError, match="all configured models"):
+        p.start("s", []).send_user("x")
 
 
 def test_gemini_timeout_is_bounded_and_retried_once():
