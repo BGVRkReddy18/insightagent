@@ -80,7 +80,7 @@ export function NavBar({ path }: { path: string }) {
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <a
-            href="https://github.com/BGVRkReddy18"
+            href="https://github.com/BGVRkReddy18/insightagent"
             target="_blank"
             rel="noreferrer"
             className="rounded-lg p-2 text-ink-2 transition hover:bg-surface-2 hover:text-ink"
