@@ -66,3 +66,14 @@ def test_unknown_things_404(client):
     assert client.get("/api/runs/nope123").status_code == 404
     assert client.get("/api/datasets/nope/profile").status_code == 400
     assert client.post("/api/runs", json={"dataset_id": "x", "question": "hi"}).status_code == 422
+
+
+def test_parallel_sample_requests_build_each_sample_once(client):
+    # Regression: two simultaneous /api/samples calls used to race and delete each other's database.
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(4) as pool:
+        codes = list(pool.map(lambda _: client.get("/api/samples").status_code, range(4)))
+    assert codes == [200] * 4
+    for s in client.get("/api/samples").json():
+        assert client.get(f"/api/datasets/{s['dataset_id']}/profile").status_code == 200

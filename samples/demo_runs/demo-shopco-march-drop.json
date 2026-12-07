@@ -1,0 +1,6451 @@
+{
+ "id": "demo-shopco-march-drop",
+ "dataset_id": "sample-shopco",
+ "dataset_name": "shopco_sales.csv",
+ "table": "shopco_sales",
+ "question": "Why did revenue drop in March 2026? Give me a report.",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "status": "completed",
+ "stop_reason": "report_submitted",
+ "created_at": "2026-12-07T17:04:32+00:00",
+ "profile": {
+  "dataset_id": "2007f34d2c87",
+  "name": "shopco_sales.csv",
+  "table": "shopco_sales",
+  "row_count": 40732,
+  "column_count": 13,
+  "columns": [
+   {
+    "name": "order_id",
+    "type": "VARCHAR",
+    "kind": "text",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 40210,
+    "top_values": [
+     {
+      "value": "SO-100024",
+      "count": 2
+     },
+     {
+      "value": "SO-100053",
+      "count": 2
+     },
+     {
+      "value": "SO-100064",
+      "count": 2
+     },
+     {
+      "value": "SO-100110",
+      "count": 2
+     },
+     {
+      "value": "SO-100135",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "name": "order_date",
+    "type": "DATE",
+    "kind": "date",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 730,
+    "min": "2024-07-01",
+    "max": "2026-06-30"
+   },
+   {
+    "name": "region",
+    "type": "VARCHAR",
+    "kind": "text",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 4,
+    "top_values": [
+     {
+      "value": "North",
+      "count": 15538
+     },
+     {
+      "value": "South",
+      "count": 9319
+     },
+     {
+      "value": "East",
+      "count": 8760
+     },
+     {
+      "value": "West",
+      "count": 7115
+     }
+    ]
+   },
+   {
+    "name": "channel",
+    "type": "VARCHAR",
+    "kind": "text",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 3,
+    "top_values": [
+     {
+      "value": "Online",
+      "count": 22315
+     },
+     {
+      "value": "Store",
+      "count": 12204
+     },
+     {
+      "value": "Partner",
+      "count": 6213
+     }
+    ]
+   },
+   {
+    "name": "customer_id",
+    "type": "VARCHAR",
+    "kind": "text",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 6970,
+    "top_values": [
+     {
+      "value": "C02836",
+      "count": 17
+     },
+     {
+      "value": "C04813",
+      "count": 16
+     },
+     {
+      "value": "C01955",
+      "count": 15
+     },
+     {
+      "value": "C02631",
+      "count": 15
+     },
+     {
+      "value": "C05851",
+      "count": 15
+     }
+    ]
+   },
+   {
+    "name": "customer_segment",
+    "type": "VARCHAR",
+    "kind": "text",
+    "nulls": 1056,
+    "null_pct": 2.59,
+    "distinct": 3,
+    "top_values": [
+     {
+      "value": "Consumer",
+      "count": 24688
+     },
+     {
+      "value": "SMB",
+      "count": 11061
+     },
+     {
+      "value": "Enterprise",
+      "count": 3927
+     }
+    ]
+   },
+   {
+    "name": "category",
+    "type": "VARCHAR",
+    "kind": "text",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 4,
+    "top_values": [
+     {
+      "value": "Apparel",
+      "count": 11629
+     },
+     {
+      "value": "Electronics",
+      "count": 11400
+     },
+     {
+      "value": "Home",
+      "count": 10978
+     },
+     {
+      "value": "Sports",
+      "count": 6725
+     }
+    ]
+   },
+   {
+    "name": "product_sku",
+    "type": "VARCHAR",
+    "kind": "text",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 16,
+    "top_values": [
+     {
+      "value": "AP-318",
+      "count": 2967
+     },
+     {
+      "value": "AP-305",
+      "count": 2915
+     },
+     {
+      "value": "AP-301",
+      "count": 2898
+     },
+     {
+      "value": "AP-322",
+      "count": 2849
+     },
+     {
+      "value": "HM-214",
+      "count": 2768
+     }
+    ]
+   },
+   {
+    "name": "unit_price",
+    "type": "DOUBLE",
+    "kind": "number",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 10546,
+    "min": 20.44,
+    "max": 802.4,
+    "mean": 99.4569,
+    "sum": 4051078.4200000125
+   },
+   {
+    "name": "quantity",
+    "type": "BIGINT",
+    "kind": "number",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 4,
+    "min": 1,
+    "max": 4,
+    "mean": 1.5146,
+    "sum": 61694,
+    "top_values": [
+     {
+      "value": 1,
+      "count": 26422
+     },
+     {
+      "value": 2,
+      "count": 9342
+     },
+     {
+      "value": 3,
+      "count": 3284
+     },
+     {
+      "value": 4,
+      "count": 1684
+     }
+    ]
+   },
+   {
+    "name": "discount_pct",
+    "type": "DOUBLE",
+    "kind": "number",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 4,
+    "min": 0.0,
+    "max": 15.0,
+    "mean": 7.2296,
+    "sum": 294475.0,
+    "top_values": [
+     {
+      "value": 0.0,
+      "count": 15998
+     },
+     {
+      "value": 15.0,
+      "count": 14520
+     },
+     {
+      "value": 10.0,
+      "count": 5121
+     },
+     {
+      "value": 5.0,
+      "count": 5093
+     }
+    ]
+   },
+   {
+    "name": "revenue",
+    "type": "DOUBLE",
+    "kind": "number",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 19240,
+    "min": 17.61,
+    "max": 1646.88,
+    "mean": 139.5194,
+    "sum": 5682905.039999952
+   },
+   {
+    "name": "returned",
+    "type": "BOOLEAN",
+    "kind": "boolean",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 2,
+    "top_values": [
+     {
+      "value": false,
+      "count": 38828
+     },
+     {
+      "value": true,
+      "count": 1904
+     }
+    ]
+   }
+  ],
+  "sample": {
+   "columns": [
+    "order_id",
+    "order_date",
+    "region",
+    "channel",
+    "customer_id",
+    "customer_segment",
+    "category",
+    "product_sku",
+    "unit_price",
+    "quantity",
+    "discount_pct",
+    "revenue",
+    "returned"
+   ],
+   "rows": [
+    [
+     "SO-100000",
+     "2024-07-01",
+     "East",
+     "Store",
+     "C00905",
+     "Consumer",
+     "Electronics",
+     "EL-117",
+     249.56,
+     1,
+     10.0,
+     224.6,
+     false
+    ],
+    [
+     "SO-100001",
+     "2024-07-01",
+     "East",
+     "Online",
+     "C02273",
+     "Consumer",
+     "Home",
+     "HM-238",
+     125.37,
+     1,
+     0.0,
+     125.37,
+     false
+    ],
+    [
+     "SO-100002",
+     "2024-07-01",
+     "East",
+     "Online",
+     "C02067",
+     "Consumer",
+     "Sports",
+     "SP-415",
+     21.79,
+     2,
+     0.0,
+     43.58,
+     true
+    ],
+    [
+     "SO-100003",
+     "2024-07-01",
+     "East",
+     "Partner",
+     "C06855",
+     "SMB",
+     "Apparel",
+     "AP-301",
+     25.38,
+     2,
+     5.0,
+     48.22,
+     false
+    ],
+    [
+     "SO-100004",
+     "2024-07-01",
+     "East",
+     "Store",
+     "C05262",
+     "Consumer",
+     "Home",
+     "HM-201",
+     46.98,
+     1,
+     10.0,
+     42.28,
+     false
+    ]
+   ]
+  }
+ },
+ "events": [
+  {
+   "seq": 1,
+   "t": 0.03,
+   "type": "run_started",
+   "question": "Why did revenue drop in March 2026? Give me a report.",
+   "dataset": "shopco_sales.csv",
+   "table": "shopco_sales",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "budget": {
+    "llm_calls": 8,
+    "queries": 20,
+    "seconds": 180
+   }
+  },
+  {
+   "seq": 2,
+   "t": 0.12,
+   "type": "profile",
+   "row_count": 40732,
+   "column_count": 13,
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "VARCHAR",
+     "kind": "text",
+     "null_pct": 0.0,
+     "distinct": 40210
+    },
+    {
+     "name": "order_date",
+     "type": "DATE",
+     "kind": "date",
+     "null_pct": 0.0,
+     "distinct": 730
+    },
+    {
+     "name": "region",
+     "type": "VARCHAR",
+     "kind": "text",
+     "null_pct": 0.0,
+     "distinct": 4
+    },
+    {
+     "name": "channel",
+     "type": "VARCHAR",
+     "kind": "text",
+     "null_pct": 0.0,
+     "distinct": 3
+    },
+    {
+     "name": "customer_id",
+     "type": "VARCHAR",
+     "kind": "text",
+     "null_pct": 0.0,
+     "distinct": 6970
+    },
+    {
+     "name": "customer_segment",
+     "type": "VARCHAR",
+     "kind": "text",
+     "null_pct": 2.59,
+     "distinct": 3
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR",
+     "kind": "text",
+     "null_pct": 0.0,
+     "distinct": 4
+    },
+    {
+     "name": "product_sku",
+     "type": "VARCHAR",
+     "kind": "text",
+     "null_pct": 0.0,
+     "distinct": 16
+    },
+    {
+     "name": "unit_price",
+     "type": "DOUBLE",
+     "kind": "number",
+     "null_pct": 0.0,
+     "distinct": 10546
+    },
+    {
+     "name": "quantity",
+     "type": "BIGINT",
+     "kind": "number",
+     "null_pct": 0.0,
+     "distinct": 4
+    },
+    {
+     "name": "discount_pct",
+     "type": "DOUBLE",
+     "kind": "number",
+     "null_pct": 0.0,
+     "distinct": 4
+    },
+    {
+     "name": "revenue",
+     "type": "DOUBLE",
+     "kind": "number",
+     "null_pct": 0.0,
+     "distinct": 19240
+    },
+    {
+     "name": "returned",
+     "type": "BOOLEAN",
+     "kind": "boolean",
+     "null_pct": 0.0,
+     "distinct": 2
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "t": 11.01,
+   "type": "llm_call",
+   "n": 1,
+   "max": 8,
+   "input_tokens": 2573,
+   "output_tokens": 93,
+   "cached": false,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "seq": 4,
+   "t": 11.01,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 5,
+   "t": 11.01,
+   "type": "query",
+   "id": "Q1",
+   "sql": "SELECT strftime(order_date, '%Y-%m') AS month, ROUND(SUM(revenue), 2) AS total_revenue, COUNT(*) AS order_count FROM shopco_sales GROUP BY 1 ORDER BY 1",
+   "purpose": "Plan step 1: Check overall monthly revenue trend across all months to see the March 2026 drop."
+  },
+  {
+   "seq": 6,
+   "t": 11.06,
+   "type": "query_result",
+   "id": "Q1",
+   "columns": [
+    "month",
+    "total_revenue",
+    "order_count"
+   ],
+   "rows": [
+    [
+     "2024-07",
+     235458.59,
+     1733
+    ],
+    [
+     "2024-08",
+     247996.1,
+     1805
+    ],
+    [
+     "2024-09",
+     226540.1,
+     1637
+    ],
+    [
+     "2024-10",
+     256331.86,
+     1796
+    ],
+    [
+     "2024-11",
+     273121.3,
+     2012
+    ],
+    [
+     "2024-12",
+     357913.12,
+     2464
+    ],
+    [
+     "2025-01",
+     226470.84,
+     1645
+    ],
+    [
+     "2025-02",
+     220938.47,
+     1569
+    ],
+    [
+     "2025-03",
+     232880.4,
+     1585
+    ],
+    [
+     "2025-04",
+     228665.82,
+     1682
+    ],
+    [
+     "2025-05",
+     228253.03,
+     1728
+    ],
+    [
+     "2025-06",
+     224759.26,
+     1560
+    ],
+    [
+     "2025-07",
+     231783.78,
+     1642
+    ],
+    [
+     "2025-08",
+     243674.2,
+     1709
+    ],
+    [
+     "2025-09",
+     239904.83,
+     1725
+    ],
+    [
+     "2025-10",
+     247337.56,
+     1789
+    ],
+    [
+     "2025-11",
+     266520.92,
+     1977
+    ],
+    [
+     "2025-12",
+     322787.63,
+     2422
+    ],
+    [
+     "2026-01",
+     220046.3,
+     1594
+    ],
+    [
+     "2026-02",
+     217867.55,
+     1578
+    ],
+    [
+     "2026-03",
+     158664.95,
+     1108
+    ],
+    [
+     "2026-04",
+     193507.27,
+     1301
+    ],
+    [
+     "2026-05",
+     189096.82,
+     1383
+    ],
+    [
+     "2026-06",
+     192384.34,
+     1288
+    ]
+   ],
+   "row_count": 24,
+   "truncated": false,
+   "elapsed_ms": 6,
+   "repair_of": null
+  },
+  {
+   "seq": 7,
+   "t": 17.83,
+   "type": "llm_call",
+   "n": 2,
+   "max": 8,
+   "input_tokens": 3401,
+   "output_tokens": 583,
+   "cached": false,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "seq": 8,
+   "t": 17.83,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 9,
+   "t": 17.83,
+   "type": "query",
+   "id": "Q2",
+   "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "purpose": "Compare March 2026 vs March 2025 and Feb 2026 by region, channel, category, and returns to find what drove the drop."
+  },
+  {
+   "seq": 10,
+   "t": 17.84,
+   "type": "query_result",
+   "id": "Q2",
+   "columns": [
+    "month",
+    "region",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2025-03",
+     "East",
+     51938.63,
+     325
+    ],
+    [
+     "2025-03",
+     "North",
+     85310.31,
+     650
+    ],
+    [
+     "2025-03",
+     "South",
+     52283.23,
+     352
+    ],
+    [
+     "2025-03",
+     "West",
+     43348.23,
+     258
+    ],
+    [
+     "2026-02",
+     "East",
+     40407.37,
+     314
+    ],
+    [
+     "2026-02",
+     "North",
+     83352.93,
+     645
+    ],
+    [
+     "2026-02",
+     "South",
+     51197.22,
+     348
+    ],
+    [
+     "2026-02",
+     "West",
+     42910.03,
+     271
+    ],
+    [
+     "2026-03",
+     "East",
+     49212.98,
+     340
+    ],
+    [
+     "2026-03",
+     "North",
+     29551.01,
+     207
+    ],
+    [
+     "2026-03",
+     "South",
+     46086.4,
+     313
+    ],
+    [
+     "2026-03",
+     "West",
+     33814.56,
+     248
+    ]
+   ],
+   "row_count": 12,
+   "truncated": false,
+   "elapsed_ms": 10,
+   "repair_of": null
+  },
+  {
+   "seq": 11,
+   "t": 17.84,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 12,
+   "t": 17.84,
+   "type": "query",
+   "id": "Q3",
+   "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  channel,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "purpose": "Breakdown by channel for March 2025, Feb 2026, March 2026."
+  },
+  {
+   "seq": 13,
+   "t": 17.84,
+   "type": "query_result",
+   "id": "Q3",
+   "columns": [
+    "month",
+    "channel",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2025-03",
+     "Online",
+     130051.37,
+     859
+    ],
+    [
+     "2025-03",
+     "Partner",
+     34379.11,
+     239
+    ],
+    [
+     "2025-03",
+     "Store",
+     68449.92,
+     487
+    ],
+    [
+     "2026-02",
+     "Online",
+     115590.74,
+     838
+    ],
+    [
+     "2026-02",
+     "Partner",
+     33103.11,
+     246
+    ],
+    [
+     "2026-02",
+     "Store",
+     69173.7,
+     494
+    ],
+    [
+     "2026-03",
+     "Online",
+     85359.79,
+     591
+    ],
+    [
+     "2026-03",
+     "Partner",
+     22565.85,
+     156
+    ],
+    [
+     "2026-03",
+     "Store",
+     50739.31,
+     361
+    ]
+   ],
+   "row_count": 9,
+   "truncated": false,
+   "elapsed_ms": 9,
+   "repair_of": null
+  },
+  {
+   "seq": 14,
+   "t": 17.84,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 15,
+   "t": 17.84,
+   "type": "query",
+   "id": "Q4",
+   "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  category,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "purpose": "Breakdown by category for March 2025, Feb 2026, March 2026."
+  },
+  {
+   "seq": 16,
+   "t": 17.86,
+   "type": "query_result",
+   "id": "Q4",
+   "columns": [
+    "month",
+    "category",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2025-03",
+     "Apparel",
+     32504.28,
+     445
+    ],
+    [
+     "2025-03",
+     "Electronics",
+     121071.18,
+     447
+    ],
+    [
+     "2025-03",
+     "Home",
+     44052.65,
+     430
+    ],
+    [
+     "2025-03",
+     "Sports",
+     35252.29,
+     263
+    ],
+    [
+     "2026-02",
+     "Apparel",
+     35513.74,
+     475
+    ],
+    [
+     "2026-02",
+     "Electronics",
+     116464.62,
+     451
+    ],
+    [
+     "2026-02",
+     "Home",
+     42320.89,
+     431
+    ],
+    [
+     "2026-02",
+     "Sports",
+     23568.3,
+     221
+    ],
+    [
+     "2026-03",
+     "Apparel",
+     25444.86,
+     327
+    ],
+    [
+     "2026-03",
+     "Electronics",
+     80221.53,
+     324
+    ],
+    [
+     "2026-03",
+     "Home",
+     31260.01,
+     284
+    ],
+    [
+     "2026-03",
+     "Sports",
+     21738.55,
+     173
+    ]
+   ],
+   "row_count": 12,
+   "truncated": false,
+   "elapsed_ms": 9,
+   "repair_of": null
+  },
+  {
+   "seq": 17,
+   "t": 17.86,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 18,
+   "t": 17.86,
+   "type": "query",
+   "id": "Q5",
+   "sql": "SELECT \n  order_date,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') = '2026-03'\nGROUP BY 1\nORDER BY 1",
+   "purpose": "Check daily order counts and revenue in March 2026 to see if there is a data gap or sudden drop mid-month."
+  },
+  {
+   "seq": 19,
+   "t": 17.86,
+   "type": "query_result",
+   "id": "Q5",
+   "columns": [
+    "order_date",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2026-03-01",
+     6089.05,
+     50
+    ],
+    [
+     "2026-03-02",
+     5571.97,
+     39
+    ],
+    [
+     "2026-03-03",
+     5388.06,
+     35
+    ],
+    [
+     "2026-03-04",
+     5033.89,
+     32
+    ],
+    [
+     "2026-03-05",
+     5576.78,
+     33
+    ],
+    [
+     "2026-03-06",
+     3907.39,
+     28
+    ],
+    [
+     "2026-03-07",
+     4704.16,
+     37
+    ],
+    [
+     "2026-03-08",
+     8667.42,
+     47
+    ],
+    [
+     "2026-03-09",
+     4013.06,
+     38
+    ],
+    [
+     "2026-03-10",
+     5520.48,
+     38
+    ],
+    [
+     "2026-03-11",
+     2894.67,
+     26
+    ],
+    [
+     "2026-03-12",
+     2405.63,
+     28
+    ],
+    [
+     "2026-03-13",
+     6397.62,
+     42
+    ],
+    [
+     "2026-03-14",
+     6768.34,
+     37
+    ],
+    [
+     "2026-03-15",
+     6376.67,
+     38
+    ],
+    [
+     "2026-03-16",
+     7585.85,
+     48
+    ],
+    [
+     "2026-03-17",
+     5632.34,
+     33
+    ],
+    [
+     "2026-03-18",
+     4784.64,
+     32
+    ],
+    [
+     "2026-03-19",
+     4851.57,
+     37
+    ],
+    [
+     "2026-03-20",
+     4943.93,
+     34
+    ],
+    [
+     "2026-03-21",
+     4569.89,
+     41
+    ],
+    [
+     "2026-03-22",
+     3599.97,
+     33
+    ],
+    [
+     "2026-03-23",
+     4423.55,
+     30
+    ],
+    [
+     "2026-03-24",
+     5520.5,
+     37
+    ],
+    [
+     "2026-03-25",
+     4682.46,
+     28
+    ],
+    [
+     "2026-03-26",
+     5013.71,
+     30
+    ],
+    [
+     "2026-03-27",
+     4100.85,
+     37
+    ],
+    [
+     "2026-03-28",
+     6106.19,
+     40
+    ],
+    [
+     "2026-03-29",
+     6586.76,
+     43
+    ],
+    [
+     "2026-03-30",
+     2571.84,
+     24
+    ],
+    [
+     "2026-03-31",
+     4375.71,
+     33
+    ]
+   ],
+   "row_count": 31,
+   "truncated": false,
+   "elapsed_ms": 3,
+   "repair_of": null
+  },
+  {
+   "seq": 20,
+   "t": 20.89,
+   "type": "llm_call",
+   "n": 3,
+   "max": 8,
+   "input_tokens": 5914,
+   "output_tokens": 436,
+   "cached": false,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "seq": 21,
+   "t": 20.89,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 22,
+   "t": 20.89,
+   "type": "query",
+   "id": "Q6",
+   "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE order_date >= '2025-10-01'\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "purpose": "Check region comparison across all months (especially North region in March 2026 vs Feb 2026 / March 2025)."
+  },
+  {
+   "seq": 23,
+   "t": 20.89,
+   "type": "query_result",
+   "id": "Q6",
+   "columns": [
+    "month",
+    "region",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2025-10",
+     "East",
+     46701.61,
+     349
+    ],
+    [
+     "2025-10",
+     "North",
+     99467.85,
+     750
+    ],
+    [
+     "2025-10",
+     "South",
+     56278.26,
+     393
+    ],
+    [
+     "2025-10",
+     "West",
+     44889.84,
+     297
+    ],
+    [
+     "2025-11",
+     "East",
+     52030.93,
+     390
+    ],
+    [
+     "2025-11",
+     "North",
+     100211.12,
+     809
+    ],
+    [
+     "2025-11",
+     "South",
+     65041.83,
+     448
+    ],
+    [
+     "2025-11",
+     "West",
+     49237.04,
+     330
+    ],
+    [
+     "2025-12",
+     "East",
+     70653.71,
+     495
+    ],
+    [
+     "2025-12",
+     "North",
+     126846.83,
+     1024
+    ],
+    [
+     "2025-12",
+     "South",
+     70217.44,
+     516
+    ],
+    [
+     "2025-12",
+     "West",
+     55069.65,
+     387
+    ],
+    [
+     "2026-01",
+     "East",
+     48068.34,
+     343
+    ],
+    [
+     "2026-01",
+     "North",
+     80833.73,
+     628
+    ],
+    [
+     "2026-01",
+     "South",
+     47418.99,
+     354
+    ],
+    [
+     "2026-01",
+     "West",
+     43725.24,
+     269
+    ],
+    [
+     "2026-02",
+     "East",
+     40407.37,
+     314
+    ],
+    [
+     "2026-02",
+     "North",
+     83352.93,
+     645
+    ],
+    [
+     "2026-02",
+     "South",
+     51197.22,
+     348
+    ],
+    [
+     "2026-02",
+     "West",
+     42910.03,
+     271
+    ],
+    [
+     "2026-03",
+     "East",
+     49212.98,
+     340
+    ],
+    [
+     "2026-03",
+     "North",
+     29551.01,
+     207
+    ],
+    [
+     "2026-03",
+     "South",
+     46086.4,
+     313
+    ],
+    [
+     "2026-03",
+     "West",
+     33814.56,
+     248
+    ],
+    [
+     "2026-04",
+     "East",
+     54521.79,
+     373
+    ],
+    [
+     "2026-04",
+     "North",
+     35339.46,
+     266
+    ],
+    [
+     "2026-04",
+     "South",
+     52698.51,
+     368
+    ],
+    [
+     "2026-04",
+     "West",
+     50947.51,
+     294
+    ],
+    [
+     "2026-05",
+     "East",
+     58822.3,
+     437
+    ],
+    [
+     "2026-05",
+     "North",
+     36460.2,
+     262
+    ],
+    [
+     "2026-05",
+     "South",
+     50843.27,
+     357
+    ],
+    [
+     "2026-05",
+     "West",
+     42971.05,
+     327
+    ],
+    [
+     "2026-06",
+     "East",
+     57384.84,
+     368
+    ],
+    [
+     "2026-06",
+     "North",
+     39128.15,
+     283
+    ],
+    [
+     "2026-06",
+     "South",
+     57644.65,
+     364
+    ],
+    [
+     "2026-06",
+     "West",
+     38226.7,
+     273
+    ]
+   ],
+   "row_count": 36,
+   "truncated": false,
+   "elapsed_ms": 6,
+   "repair_of": null
+  },
+  {
+   "seq": 24,
+   "t": 20.89,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 25,
+   "t": 20.89,
+   "type": "query",
+   "id": "Q7",
+   "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  category,\n  product_sku,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\n  AND region = 'North'\nGROUP BY 1, 2, 3, 4\nORDER BY 1, 5 DESC",
+   "purpose": "Check product SKU level sales for North region in March 2026 vs March 2025 or Feb 2026."
+  },
+  {
+   "seq": 26,
+   "t": 20.91,
+   "type": "query_result",
+   "id": "Q7",
+   "columns": [
+    "month",
+    "region",
+    "category",
+    "product_sku",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2025-03",
+     "North",
+     "Electronics",
+     "EL-130",
+     20544.36,
+     37
+    ],
+    [
+     "2025-03",
+     "North",
+     "Electronics",
+     "EL-117",
+     12286.64,
+     42
+    ],
+    [
+     "2025-03",
+     "North",
+     "Sports",
+     "SP-409",
+     7602.68,
+     34
+    ],
+    [
+     "2025-03",
+     "North",
+     "Apparel",
+     "AP-322",
+     6526.69,
+     51
+    ],
+    [
+     "2025-03",
+     "North",
+     "Electronics",
+     "EL-101",
+     6260.39,
+     39
+    ],
+    [
+     "2025-03",
+     "North",
+     "Home",
+     "HM-238",
+     5611.88,
+     34
+    ],
+    [
+     "2025-03",
+     "North",
+     "Apparel",
+     "AP-305",
+     5176.98,
+     64
+    ],
+    [
+     "2025-03",
+     "North",
+     "Home",
+     "HM-214",
+     4541.12,
+     41
+    ],
+    [
+     "2025-03",
+     "North",
+     "Electronics",
+     "EL-145",
+     3550.68,
+     48
+    ],
+    [
+     "2025-03",
+     "North",
+     "Electronics",
+     "EL-122",
+     3009.94,
+     30
+    ],
+    [
+     "2025-03",
+     "North",
+     "Home",
+     "HM-201",
+     2171.59,
+     39
+    ],
+    [
+     "2025-03",
+     "North",
+     "Sports",
+     "SP-401",
+     2072.67,
+     26
+    ],
+    [
+     "2025-03",
+     "North",
+     "Home",
+     "HM-230",
+     1964.67,
+     44
+    ],
+    [
+     "2025-03",
+     "North",
+     "Apparel",
+     "AP-318",
+     1899.46,
+     47
+    ],
+    [
+     "2025-03",
+     "North",
+     "Apparel",
+     "AP-301",
+     1363.16,
+     47
+    ],
+    [
+     "2025-03",
+     "North",
+     "Sports",
+     "SP-415",
+     727.4,
+     27
+    ],
+    [
+     "2026-02",
+     "North",
+     "Electronics",
+     "EL-130",
+     18999.28,
+     38
+    ],
+    [
+     "2026-02",
+     "North",
+     "Electronics",
+     "EL-117",
+     12508.5,
+     38
+    ],
+    [
+     "2026-02",
+     "North",
+     "Home",
+     "HM-238",
+     6815.71,
+     48
+    ],
+    [
+     "2026-02",
+     "North",
+     "Electronics",
+     "EL-101",
+     6683.98,
+     42
+    ],
+    [
+     "2026-02",
+     "North",
+     "Sports",
+     "SP-409",
+     6515.71,
+     30
+    ],
+    [
+     "2026-02",
+     "North",
+     "Home",
+     "HM-214",
+     5684.91,
+     49
+    ],
+    [
+     "2026-02",
+     "North",
+     "Apparel",
+     "AP-322",
+     5341.65,
+     48
+    ],
+    [
+     "2026-02",
+     "North",
+     "Apparel",
+     "AP-305",
+     3421.31,
+     45
+    ],
+    [
+     "2026-02",
+     "North",
+     "Electronics",
+     "EL-122",
+     3011.24,
+     29
+    ],
+    [
+     "2026-02",
+     "North",
+     "Sports",
+     "SP-401",
+     2610.6,
+     30
+    ],
+    [
+     "2026-02",
+     "North",
+     "Home",
+     "HM-230",
+     2511.34,
+     49
+    ],
+    [
+     "2026-02",
+     "North",
+     "Home",
+     "HM-201",
+     2493.3,
+     41
+    ],
+    [
+     "2026-02",
+     "North",
+     "Electronics",
+     "EL-145",
+     2456.84,
+     32
+    ],
+    [
+     "2026-02",
+     "North",
+     "Apparel",
+     "AP-318",
+     1974.94,
+     46
+    ],
+    [
+     "2026-02",
+     "North",
+     "Apparel",
+     "AP-301",
+     1279.0,
+     44
+    ],
+    [
+     "2026-02",
+     "North",
+     "Sports",
+     "SP-415",
+     1044.62,
+     36
+    ],
+    [
+     "2026-03",
+     "North",
+     "Electronics",
+     "EL-130",
+     7524.9,
+     13
+    ],
+    [
+     "2026-03",
+     "North",
+     "Electronics",
+     "EL-117",
+     4464.47,
+     12
+    ],
+    [
+     "2026-03",
+     "North",
+     "Electronics",
+     "EL-101",
+     2442.97,
+     16
+    ],
+    [
+     "2026-03",
+     "North",
+     "Sports",
+     "SP-409",
+     2388.58,
+     9
+    ],
+    [
+     "2026-03",
+     "North",
+     "Apparel",
+     "AP-322",
+     2316.68,
+     15
+    ],
+    [
+     "2026-03",
+     "North",
+     "Home",
+     "HM-238",
+     2042.26,
+     15
+    ],
+    [
+     "2026-03",
+     "North",
+     "Electronics",
+     "EL-122",
+     1187.67,
+     12
+    ],
+    [
+     "2026-03",
+     "North",
+     "Apparel",
+     "AP-305",
+     1134.2,
+     13
+    ],
+    [
+     "2026-03",
+     "North",
+     "Electronics",
+     "EL-145",
+     1001.84,
+     13
+    ],
+    [
+     "2026-03",
+     "North",
+     "Sports",
+     "SP-401",
+     904.65,
+     9
+    ],
+    [
+     "2026-03",
+     "North",
+     "Apparel",
+     "AP-318",
+     876.52,
+     15
+    ],
+    [
+     "2026-03",
+     "North",
+     "Home",
+     "HM-201",
+     768.5,
+     13
+    ],
+    [
+     "2026-03",
+     "North",
+     "Home",
+     "HM-214",
+     716.11,
+     8
+    ],
+    [
+     "2026-03",
+     "North",
+     "Sports",
+     "SP-415",
+     674.78,
+     15
+    ],
+    [
+     "2026-03",
+     "North",
+     "Home",
+     "HM-230",
+     579.06,
+     16
+    ],
+    [
+     "2026-03",
+     "North",
+     "Apparel",
+     "AP-301",
+     527.82,
+     13
+    ]
+   ],
+   "row_count": 48,
+   "truncated": false,
+   "elapsed_ms": 6,
+   "repair_of": null
+  },
+  {
+   "seq": 27,
+   "t": 20.91,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 28,
+   "t": 20.91,
+   "type": "query",
+   "id": "Q8",
+   "sql": "SELECT \n  order_date,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') = '2026-03'\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "purpose": "Check daily order counts across all regions in March 2026 to see if North dropped on specific days."
+  },
+  {
+   "seq": 29,
+   "t": 20.91,
+   "type": "query_result",
+   "id": "Q8",
+   "columns": [
+    "order_date",
+    "region",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2026-03-01",
+     "East",
+     2684.04,
+     18
+    ],
+    [
+     "2026-03-01",
+     "North",
+     965.48,
+     8
+    ],
+    [
+     "2026-03-01",
+     "South",
+     1074.5,
+     11
+    ],
+    [
+     "2026-03-01",
+     "West",
+     1365.03,
+     13
+    ],
+    [
+     "2026-03-02",
+     "East",
+     1674.28,
+     11
+    ],
+    [
+     "2026-03-02",
+     "North",
+     1122.97,
+     9
+    ],
+    [
+     "2026-03-02",
+     "South",
+     1565.32,
+     11
+    ],
+    [
+     "2026-03-02",
+     "West",
+     1209.4,
+     8
+    ],
+    [
+     "2026-03-03",
+     "East",
+     1144.71,
+     9
+    ],
+    [
+     "2026-03-03",
+     "North",
+     149.03,
+     1
+    ],
+    [
+     "2026-03-03",
+     "South",
+     2578.87,
+     16
+    ],
+    [
+     "2026-03-03",
+     "West",
+     1515.45,
+     9
+    ],
+    [
+     "2026-03-04",
+     "East",
+     1977.5,
+     7
+    ],
+    [
+     "2026-03-04",
+     "North",
+     476.36,
+     7
+    ],
+    [
+     "2026-03-04",
+     "South",
+     1140.89,
+     9
+    ],
+    [
+     "2026-03-04",
+     "West",
+     1439.14,
+     9
+    ],
+    [
+     "2026-03-05",
+     "East",
+     1269.18,
+     9
+    ],
+    [
+     "2026-03-05",
+     "North",
+     1887.65,
+     9
+    ],
+    [
+     "2026-03-05",
+     "South",
+     1113.89,
+     8
+    ],
+    [
+     "2026-03-05",
+     "West",
+     1306.06,
+     7
+    ],
+    [
+     "2026-03-06",
+     "East",
+     2339.18,
+     14
+    ],
+    [
+     "2026-03-06",
+     "North",
+     153.13,
+     3
+    ],
+    [
+     "2026-03-06",
+     "South",
+     1251.19,
+     8
+    ],
+    [
+     "2026-03-06",
+     "West",
+     163.89,
+     3
+    ],
+    [
+     "2026-03-07",
+     "East",
+     2080.46,
+     12
+    ],
+    [
+     "2026-03-07",
+     "North",
+     399.93,
+     5
+    ],
+    [
+     "2026-03-07",
+     "South",
+     1542.68,
+     13
+    ],
+    [
+     "2026-03-07",
+     "West",
+     681.09,
+     7
+    ],
+    [
+     "2026-03-08",
+     "East",
+     1126.38,
+     13
+    ],
+    [
+     "2026-03-08",
+     "North",
+     1347.52,
+     9
+    ],
+    [
+     "2026-03-08",
+     "South",
+     3550.86,
+     16
+    ],
+    [
+     "2026-03-08",
+     "West",
+     2642.66,
+     9
+    ],
+    [
+     "2026-03-09",
+     "East",
+     715.24,
+     3
+    ],
+    [
+     "2026-03-09",
+     "North",
+     1048.07,
+     11
+    ],
+    [
+     "2026-03-09",
+     "South",
+     1346.77,
+     14
+    ],
+    [
+     "2026-03-09",
+     "West",
+     902.98,
+     10
+    ],
+    [
+     "2026-03-10",
+     "East",
+     1020.02,
+     10
+    ],
+    [
+     "2026-03-10",
+     "North",
+     2200.51,
+     12
+    ],
+    [
+     "2026-03-10",
+     "South",
+     1364.67,
+     11
+    ],
+    [
+     "2026-03-10",
+     "West",
+     935.28,
+     5
+    ],
+    [
+     "2026-03-11",
+     "East",
+     1360.99,
+     12
+    ],
+    [
+     "2026-03-11",
+     "North",
+     160.2,
+     2
+    ],
+    [
+     "2026-03-11",
+     "South",
+     903.0,
+     7
+    ],
+    [
+     "2026-03-11",
+     "West",
+     470.48,
+     5
+    ],
+    [
+     "2026-03-12",
+     "East",
+     857.6,
+     12
+    ],
+    [
+     "2026-03-12",
+     "North",
+     578.76,
+     5
+    ],
+    [
+     "2026-03-12",
+     "South",
+     434.61,
+     7
+    ],
+    [
+     "2026-03-12",
+     "West",
+     534.66,
+     4
+    ],
+    [
+     "2026-03-13",
+     "East",
+     1517.2,
+     13
+    ],
+    [
+     "2026-03-13",
+     "North",
+     996.88,
+     9
+    ]
+   ],
+   "row_count": 124,
+   "truncated": false,
+   "elapsed_ms": 8,
+   "repair_of": null
+  },
+  {
+   "seq": 30,
+   "t": 23.7,
+   "type": "llm_call",
+   "n": 4,
+   "max": 8,
+   "input_tokens": 9243,
+   "output_tokens": 250,
+   "cached": false,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "seq": 31,
+   "t": 23.7,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 32,
+   "t": 23.7,
+   "type": "query",
+   "id": "Q9",
+   "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nGROUP BY 1\nORDER BY 1",
+   "purpose": "Let's check monthly total revenue across the entire dataset to understand baseline seasonality and year-over-year changes clearly."
+  },
+  {
+   "seq": 33,
+   "t": 23.72,
+   "type": "query_result",
+   "id": "Q9",
+   "columns": [
+    "month",
+    "revenue",
+    "orders"
+   ],
+   "rows": [
+    [
+     "2024-07",
+     235458.59,
+     1733
+    ],
+    [
+     "2024-08",
+     247996.1,
+     1805
+    ],
+    [
+     "2024-09",
+     226540.1,
+     1637
+    ],
+    [
+     "2024-10",
+     256331.86,
+     1796
+    ],
+    [
+     "2024-11",
+     273121.3,
+     2012
+    ],
+    [
+     "2024-12",
+     357913.12,
+     2464
+    ],
+    [
+     "2025-01",
+     226470.84,
+     1645
+    ],
+    [
+     "2025-02",
+     220938.47,
+     1569
+    ],
+    [
+     "2025-03",
+     232880.4,
+     1585
+    ],
+    [
+     "2025-04",
+     228665.82,
+     1682
+    ],
+    [
+     "2025-05",
+     228253.03,
+     1728
+    ],
+    [
+     "2025-06",
+     224759.26,
+     1560
+    ],
+    [
+     "2025-07",
+     231783.78,
+     1642
+    ],
+    [
+     "2025-08",
+     243674.2,
+     1709
+    ],
+    [
+     "2025-09",
+     239904.83,
+     1725
+    ],
+    [
+     "2025-10",
+     247337.56,
+     1789
+    ],
+    [
+     "2025-11",
+     266520.92,
+     1977
+    ],
+    [
+     "2025-12",
+     322787.63,
+     2422
+    ],
+    [
+     "2026-01",
+     220046.3,
+     1594
+    ],
+    [
+     "2026-02",
+     217867.55,
+     1578
+    ],
+    [
+     "2026-03",
+     158664.95,
+     1108
+    ],
+    [
+     "2026-04",
+     193507.27,
+     1301
+    ],
+    [
+     "2026-05",
+     189096.82,
+     1383
+    ],
+    [
+     "2026-06",
+     192384.34,
+     1288
+    ]
+   ],
+   "row_count": 24,
+   "truncated": false,
+   "elapsed_ms": 9,
+   "repair_of": null
+  },
+  {
+   "seq": 34,
+   "t": 23.72,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 35,
+   "t": 23.72,
+   "type": "query",
+   "id": "Q10",
+   "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue\nFROM shopco_sales\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "purpose": "Check monthly revenue by region to see if the drop in March 2026 is part of a broader shift or specific to certain regions/categories."
+  },
+  {
+   "seq": 36,
+   "t": 23.72,
+   "type": "query_result",
+   "id": "Q10",
+   "columns": [
+    "month",
+    "region",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "2024-07",
+     "East",
+     48849.28
+    ],
+    [
+     "2024-07",
+     "North",
+     85670.04
+    ],
+    [
+     "2024-07",
+     "South",
+     57670.86
+    ],
+    [
+     "2024-07",
+     "West",
+     43268.41
+    ],
+    [
+     "2024-08",
+     "East",
+     59456.7
+    ],
+    [
+     "2024-08",
+     "North",
+     88729.05
+    ],
+    [
+     "2024-08",
+     "South",
+     56914.69
+    ],
+    [
+     "2024-08",
+     "West",
+     42895.66
+    ],
+    [
+     "2024-09",
+     "East",
+     44732.66
+    ],
+    [
+     "2024-09",
+     "North",
+     80568.96
+    ],
+    [
+     "2024-09",
+     "South",
+     58406.37
+    ],
+    [
+     "2024-09",
+     "West",
+     42832.11
+    ],
+    [
+     "2024-10",
+     "East",
+     57517.24
+    ],
+    [
+     "2024-10",
+     "North",
+     95346.43
+    ],
+    [
+     "2024-10",
+     "South",
+     61400.85
+    ],
+    [
+     "2024-10",
+     "West",
+     42067.34
+    ],
+    [
+     "2024-11",
+     "East",
+     74212.95
+    ],
+    [
+     "2024-11",
+     "North",
+     90813.25
+    ],
+    [
+     "2024-11",
+     "South",
+     61392.93
+    ],
+    [
+     "2024-11",
+     "West",
+     46702.17
+    ],
+    [
+     "2024-12",
+     "East",
+     76764.86
+    ],
+    [
+     "2024-12",
+     "North",
+     131810.18
+    ],
+    [
+     "2024-12",
+     "South",
+     89018.78
+    ],
+    [
+     "2024-12",
+     "West",
+     60319.3
+    ],
+    [
+     "2025-01",
+     "East",
+     47291.69
+    ],
+    [
+     "2025-01",
+     "North",
+     81328.51
+    ],
+    [
+     "2025-01",
+     "South",
+     57149.03
+    ],
+    [
+     "2025-01",
+     "West",
+     40701.61
+    ],
+    [
+     "2025-02",
+     "East",
+     52785.74
+    ],
+    [
+     "2025-02",
+     "North",
+     76400.76
+    ],
+    [
+     "2025-02",
+     "South",
+     49538.28
+    ],
+    [
+     "2025-02",
+     "West",
+     42213.69
+    ],
+    [
+     "2025-03",
+     "East",
+     51938.63
+    ],
+    [
+     "2025-03",
+     "North",
+     85310.31
+    ],
+    [
+     "2025-03",
+     "South",
+     52283.23
+    ],
+    [
+     "2025-03",
+     "West",
+     43348.23
+    ],
+    [
+     "2025-04",
+     "East",
+     48057.58
+    ],
+    [
+     "2025-04",
+     "North",
+     91387.04
+    ],
+    [
+     "2025-04",
+     "South",
+     47810.96
+    ],
+    [
+     "2025-04",
+     "West",
+     41410.24
+    ],
+    [
+     "2025-05",
+     "East",
+     49094.28
+    ],
+    [
+     "2025-05",
+     "North",
+     82122.27
+    ],
+    [
+     "2025-05",
+     "South",
+     55744.14
+    ],
+    [
+     "2025-05",
+     "West",
+     41292.34
+    ],
+    [
+     "2025-06",
+     "East",
+     36026.43
+    ],
+    [
+     "2025-06",
+     "North",
+     86279.31
+    ],
+    [
+     "2025-06",
+     "South",
+     63113.26
+    ],
+    [
+     "2025-06",
+     "West",
+     39340.26
+    ],
+    [
+     "2025-07",
+     "East",
+     49051.74
+    ],
+    [
+     "2025-07",
+     "North",
+     82296.48
+    ]
+   ],
+   "row_count": 96,
+   "truncated": false,
+   "elapsed_ms": 7,
+   "repair_of": null
+  },
+  {
+   "seq": 37,
+   "t": 23.72,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 38,
+   "t": 23.72,
+   "type": "query",
+   "id": "Q11",
+   "sql": "SELECT SUM(revenue) AS total_rev FROM shopco_sales",
+   "purpose": "Verify sum of monthly revenues equals total dataset revenue."
+  },
+  {
+   "seq": 39,
+   "t": 23.72,
+   "type": "query_result",
+   "id": "Q11",
+   "columns": [
+    "total_rev"
+   ],
+   "rows": [
+    [
+     5682905.039999952
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "elapsed_ms": 1,
+   "repair_of": null
+  },
+  {
+   "seq": 40,
+   "t": 27.84,
+   "type": "llm_call",
+   "n": 5,
+   "max": 8,
+   "input_tokens": 11010,
+   "output_tokens": 259,
+   "cached": false,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "seq": 41,
+   "t": 27.84,
+   "type": "tool_call",
+   "name": "check_sum",
+   "args": {
+    "total_column": "total_rev",
+    "tolerance_pct": 0.01,
+    "parts_column": "revenue",
+    "total_query_id": "Q11",
+    "parts_query_id": "Q9",
+    "description": "Sum of monthly revenues matches dataset total revenue"
+   }
+  },
+  {
+   "seq": 42,
+   "t": 27.84,
+   "type": "check",
+   "id": "V1",
+   "description": "Sum of monthly revenues matches dataset total revenue",
+   "passed": true,
+   "detail": "sum(Q9.revenue) = 5,682,905.0400 vs Q11.total_rev = 5,682,905.0400 (difference 0.0000)"
+  },
+  {
+   "seq": 43,
+   "t": 27.84,
+   "type": "tool_call",
+   "name": "make_chart",
+   "args": {
+    "x": "month",
+    "title": "Monthly Revenue Trend (July 2024 - June 2026)",
+    "y": [
+     "total_revenue"
+    ],
+    "y_label": "Revenue ($)",
+    "query_id": "Q1",
+    "chart_type": "line"
+   }
+  },
+  {
+   "seq": 44,
+   "t": 27.84,
+   "type": "line",
+   "id": "C1",
+   "title": "Monthly Revenue Trend (July 2024 - June 2026)",
+   "query_id": "Q1",
+   "x": "month",
+   "y": [
+    "total_revenue"
+   ],
+   "series": null,
+   "x_label": "month",
+   "y_label": "Revenue ($)",
+   "data": [
+    {
+     "month": "2024-07",
+     "total_revenue": 235458.59
+    },
+    {
+     "month": "2024-08",
+     "total_revenue": 247996.1
+    },
+    {
+     "month": "2024-09",
+     "total_revenue": 226540.1
+    },
+    {
+     "month": "2024-10",
+     "total_revenue": 256331.86
+    },
+    {
+     "month": "2024-11",
+     "total_revenue": 273121.3
+    },
+    {
+     "month": "2024-12",
+     "total_revenue": 357913.12
+    },
+    {
+     "month": "2025-01",
+     "total_revenue": 226470.84
+    },
+    {
+     "month": "2025-02",
+     "total_revenue": 220938.47
+    },
+    {
+     "month": "2025-03",
+     "total_revenue": 232880.4
+    },
+    {
+     "month": "2025-04",
+     "total_revenue": 228665.82
+    },
+    {
+     "month": "2025-05",
+     "total_revenue": 228253.03
+    },
+    {
+     "month": "2025-06",
+     "total_revenue": 224759.26
+    },
+    {
+     "month": "2025-07",
+     "total_revenue": 231783.78
+    },
+    {
+     "month": "2025-08",
+     "total_revenue": 243674.2
+    },
+    {
+     "month": "2025-09",
+     "total_revenue": 239904.83
+    },
+    {
+     "month": "2025-10",
+     "total_revenue": 247337.56
+    },
+    {
+     "month": "2025-11",
+     "total_revenue": 266520.92
+    },
+    {
+     "month": "2025-12",
+     "total_revenue": 322787.63
+    },
+    {
+     "month": "2026-01",
+     "total_revenue": 220046.3
+    },
+    {
+     "month": "2026-02",
+     "total_revenue": 217867.55
+    },
+    {
+     "month": "2026-03",
+     "total_revenue": 158664.95
+    },
+    {
+     "month": "2026-04",
+     "total_revenue": 193507.27
+    },
+    {
+     "month": "2026-05",
+     "total_revenue": 189096.82
+    },
+    {
+     "month": "2026-06",
+     "total_revenue": 192384.34
+    }
+   ]
+  },
+  {
+   "seq": 45,
+   "t": 27.84,
+   "type": "tool_call",
+   "name": "make_chart",
+   "args": {
+    "y_label": "Revenue ($)",
+    "series": "region",
+    "x_label": "Month",
+    "x": "month",
+    "y": [
+     "revenue"
+    ],
+    "title": "Monthly Revenue by Region (Oct 2025 - June 2026)",
+    "chart_type": "bar",
+    "query_id": "Q6"
+   }
+  },
+  {
+   "seq": 46,
+   "t": 27.84,
+   "type": "bar",
+   "id": "C2",
+   "title": "Monthly Revenue by Region (Oct 2025 - June 2026)",
+   "query_id": "Q6",
+   "x": "month",
+   "y": [
+    "revenue"
+   ],
+   "series": "region",
+   "x_label": "Month",
+   "y_label": "Revenue ($)",
+   "data": [
+    {
+     "month": "2025-10",
+     "revenue": 46701.61,
+     "region": "East"
+    },
+    {
+     "month": "2025-10",
+     "revenue": 99467.85,
+     "region": "North"
+    },
+    {
+     "month": "2025-10",
+     "revenue": 56278.26,
+     "region": "South"
+    },
+    {
+     "month": "2025-10",
+     "revenue": 44889.84,
+     "region": "West"
+    },
+    {
+     "month": "2025-11",
+     "revenue": 52030.93,
+     "region": "East"
+    },
+    {
+     "month": "2025-11",
+     "revenue": 100211.12,
+     "region": "North"
+    },
+    {
+     "month": "2025-11",
+     "revenue": 65041.83,
+     "region": "South"
+    },
+    {
+     "month": "2025-11",
+     "revenue": 49237.04,
+     "region": "West"
+    },
+    {
+     "month": "2025-12",
+     "revenue": 70653.71,
+     "region": "East"
+    },
+    {
+     "month": "2025-12",
+     "revenue": 126846.83,
+     "region": "North"
+    },
+    {
+     "month": "2025-12",
+     "revenue": 70217.44,
+     "region": "South"
+    },
+    {
+     "month": "2025-12",
+     "revenue": 55069.65,
+     "region": "West"
+    },
+    {
+     "month": "2026-01",
+     "revenue": 48068.34,
+     "region": "East"
+    },
+    {
+     "month": "2026-01",
+     "revenue": 80833.73,
+     "region": "North"
+    },
+    {
+     "month": "2026-01",
+     "revenue": 47418.99,
+     "region": "South"
+    },
+    {
+     "month": "2026-01",
+     "revenue": 43725.24,
+     "region": "West"
+    },
+    {
+     "month": "2026-02",
+     "revenue": 40407.37,
+     "region": "East"
+    },
+    {
+     "month": "2026-02",
+     "revenue": 83352.93,
+     "region": "North"
+    },
+    {
+     "month": "2026-02",
+     "revenue": 51197.22,
+     "region": "South"
+    },
+    {
+     "month": "2026-02",
+     "revenue": 42910.03,
+     "region": "West"
+    },
+    {
+     "month": "2026-03",
+     "revenue": 49212.98,
+     "region": "East"
+    },
+    {
+     "month": "2026-03",
+     "revenue": 29551.01,
+     "region": "North"
+    },
+    {
+     "month": "2026-03",
+     "revenue": 46086.4,
+     "region": "South"
+    },
+    {
+     "month": "2026-03",
+     "revenue": 33814.56,
+     "region": "West"
+    },
+    {
+     "month": "2026-04",
+     "revenue": 54521.79,
+     "region": "East"
+    },
+    {
+     "month": "2026-04",
+     "revenue": 35339.46,
+     "region": "North"
+    },
+    {
+     "month": "2026-04",
+     "revenue": 52698.51,
+     "region": "South"
+    },
+    {
+     "month": "2026-04",
+     "revenue": 50947.51,
+     "region": "West"
+    },
+    {
+     "month": "2026-05",
+     "revenue": 58822.3,
+     "region": "East"
+    },
+    {
+     "month": "2026-05",
+     "revenue": 36460.2,
+     "region": "North"
+    },
+    {
+     "month": "2026-05",
+     "revenue": 50843.27,
+     "region": "South"
+    },
+    {
+     "month": "2026-05",
+     "revenue": 42971.05,
+     "region": "West"
+    },
+    {
+     "month": "2026-06",
+     "revenue": 57384.84,
+     "region": "East"
+    },
+    {
+     "month": "2026-06",
+     "revenue": 39128.15,
+     "region": "North"
+    },
+    {
+     "month": "2026-06",
+     "revenue": 57644.65,
+     "region": "South"
+    },
+    {
+     "month": "2026-06",
+     "revenue": 38226.7,
+     "region": "West"
+    }
+   ]
+  },
+  {
+   "seq": 47,
+   "t": 27.84,
+   "type": "budget_warning",
+   "message": "3 model turns left: the agent was told to wrap up."
+  },
+  {
+   "seq": 48,
+   "t": 30.8,
+   "type": "llm_call",
+   "n": 6,
+   "max": 8,
+   "input_tokens": 11434,
+   "output_tokens": 571,
+   "cached": false,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "seq": 49,
+   "t": 30.8,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 50,
+   "t": 30.8,
+   "type": "query",
+   "id": "Q12",
+   "sql": "SELECT \n  m1.month AS prev_month,\n  m1.total_revenue AS prev_revenue,\n  m2.month AS current_month,\n  m2.total_revenue AS curr_revenue,\n  ROUND((m2.total_revenue - m1.total_revenue) / m1.total_revenue * 100.1, 2) AS mom_pct_change,\n  ROUND(m2.total_revenue - m1.total_revenue, 2) AS rev_diff\nFROM (SELECT strftime(order_date, '%Y-%m') AS month, SUM(revenue) AS total_revenue FROM shopco_sales GROUP BY 1) m1\nJOIN (SELECT strftime(order_date, '%Y-%m') AS month, SUM(revenue) AS total_revenue FROM shopco_sales GROUP BY 1) m2\n  ON m2.month = '2026-03' AND m1.month IN ('2026-02', '2025-03')",
+   "purpose": "Get exact percentage drop in March 2026 vs Feb 2026 and March 2025, and North region's share of the drop."
+  },
+  {
+   "seq": 51,
+   "t": 30.81,
+   "type": "query_result",
+   "id": "Q12",
+   "columns": [
+    "prev_month",
+    "prev_revenue",
+    "current_month",
+    "curr_revenue",
+    "mom_pct_change",
+    "rev_diff"
+   ],
+   "rows": [
+    [
+     "2025-03",
+     232880.39999999973,
+     "2026-03",
+     158664.95000000007,
+     -31.9,
+     -74215.45
+    ],
+    [
+     "2026-02",
+     217867.55000000005,
+     "2026-03",
+     158664.95000000007,
+     -27.2,
+     -59202.6
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "elapsed_ms": 11,
+   "repair_of": null
+  },
+  {
+   "seq": 52,
+   "t": 30.81,
+   "type": "tool_call",
+   "name": "run_sql",
+   "args": null
+  },
+  {
+   "seq": 53,
+   "t": 30.81,
+   "type": "query",
+   "id": "Q13",
+   "sql": "SELECT \n  r25.region,\n  ROUND(r25.revenue, 2) AS rev_2025_03,\n  ROUND(r26.revenue, 2) AS rev_2026_03,\n  ROUND(r26.revenue - r25.revenue, 2) AS diff,\n  ROUND((r26.revenue - r25.revenue) / r25.revenue * 100, 1) AS pct_change\nFROM \n  (SELECT region, SUM(revenue) AS revenue FROM shopco_sales WHERE strftime(order_date, '%Y-%m') = '2025-03' GROUP BY 1) r25\nJOIN \n  (SELECT region, SUM(revenue) AS revenue FROM shopco_sales WHERE strftime(order_date, '%Y-%m') = '2026-03' GROUP BY 1) r26\n  ON r25.region = r26.region\nORDER BY diff ASC",
+   "purpose": "Get exact regional contribution to the March 2026 drop compared to March 2025."
+  },
+  {
+   "seq": 54,
+   "t": 30.83,
+   "type": "query_result",
+   "id": "Q13",
+   "columns": [
+    "region",
+    "rev_2025_03",
+    "rev_2026_03",
+    "diff",
+    "pct_change"
+   ],
+   "rows": [
+    [
+     "North",
+     85310.31,
+     29551.01,
+     -55759.3,
+     -65.4
+    ],
+    [
+     "West",
+     43348.23,
+     33814.56,
+     -9533.67,
+     -22.0
+    ],
+    [
+     "South",
+     52283.23,
+     46086.4,
+     -6196.83,
+     -11.9
+    ],
+    [
+     "East",
+     51938.63,
+     49212.98,
+     -2725.65,
+     -5.2
+    ]
+   ],
+   "row_count": 4,
+   "truncated": false,
+   "elapsed_ms": 9,
+   "repair_of": null
+  },
+  {
+   "seq": 55,
+   "t": 60.28,
+   "type": "llm_call",
+   "n": 7,
+   "max": 8,
+   "input_tokens": 12421,
+   "output_tokens": 783,
+   "cached": false,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "seq": 56,
+   "t": 60.3,
+   "type": "report",
+   "report": {
+    "title": "Analysis of Revenue Drop in March 2026",
+    "summary": "Revenue dropped sharply in March 2026 to $158,664.95\u2014a 27.2% decrease from February 2026 and 31.9% below March 2025. This downturn was almost entirely driven by an anomalous collapse in the North region, where revenue plunged 65.4% year-over-year and order counts dropped from 650 to 207, led by steep declines in Electronics and Apparel.",
+    "findings": [
+     {
+      "headline": "Revenue dropped significantly to $158,664.95 in March 2026, down 27.2% from February 2026.",
+      "detail": "Total revenue fell from $217,867.55 in February 2026 and $232,880.40 in March 2025 down to $158,664.95 in March 2026, representing a month-over-month drop of 27.2% and a year-over-year drop of 31.9%.",
+      "kind": "insight",
+      "evidence": [
+       "Q1",
+       "Q12"
+      ],
+      "invalid_evidence": [],
+      "chart_ids": [
+       "C1",
+       "C2"
+      ],
+      "ungrounded_numbers": []
+     },
+     {
+      "headline": "The North region drove 75.1% of the drop, collapsing by 65.4% year-over-year in March 2026.",
+      "detail": "The severe revenue decline was heavily concentrated in the North region, where revenue plunged by $55,759.30 (-65.4%) compared to March 2025, accounting for 75.1% of the total year-over-year drop across the entire business.",
+      "kind": "insight",
+      "evidence": [
+       "Q2",
+       "Q13"
+      ],
+      "invalid_evidence": [],
+      "chart_ids": [
+       "C2"
+      ],
+      "ungrounded_numbers": [
+       "75.1%",
+       "75.1%"
+      ]
+     },
+     {
+      "headline": "North region order volume fell from 650 to 207 orders, led by steep declines in Electronics and Apparel.",
+      "detail": "Across categories in the North region, Electronics suffered the sharpest absolute decline (falling by over $27,000 year-over-year), while order volume in the North region dropped from 650 orders in March 2025 to 207 orders in March 2026.",
+      "kind": "insight",
+      "evidence": [
+       "Q2",
+       "Q4",
+       "Q7"
+      ],
+      "invalid_evidence": [],
+      "chart_ids": [
+       "C2"
+      ],
+      "ungrounded_numbers": [
+       "$27,000"
+      ]
+     }
+    ],
+    "recommendations": [
+     {
+      "text": "Investigate sales operations and customer accounts in the North region during March 2026 to determine whether regional account management issues, distribution disruptions, or client loss caused the 65.4% drop.",
+      "evidence": [
+       "Q2",
+       "Q13"
+      ]
+     },
+     {
+      "text": "Review Electronics and Apparel pricing and promotional strategies in the North region to see if competitive pressures or supply constraints contributed to the slump.",
+      "evidence": [
+       "Q4",
+       "Q7"
+      ]
+     }
+    ],
+    "data_quality_notes": [
+     "Data spans 24 months from July 2024 through June 2026.",
+     "Customer segment has 1,056 null values (2.59%), but this does not affect monthly revenue totals."
+    ],
+    "limitations": [
+     "The dataset provides transaction records but does not contain external market factors, regional marketing campaign data, or operational logs to explain why North region demand plummeted."
+    ],
+    "partial": false
+   },
+   "grounding": {
+    "checked": 27,
+    "grounded": 24,
+    "rate": 0.8889,
+    "ungrounded": [
+     {
+      "text": "75.1%"
+     },
+     {
+      "text": "75.1%"
+     },
+     {
+      "text": "$27,000"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 57,
+   "t": 60.3,
+   "type": "done",
+   "status": "completed",
+   "stop_reason": "report_submitted",
+   "stats": {
+    "llm_calls": 7,
+    "cached_llm_calls": 0,
+    "input_tokens": 55996,
+    "output_tokens": 2975,
+    "queries": 13,
+    "failed_queries": 0,
+    "blocked_queries": 0,
+    "repaired_queries": 0,
+    "charts": 2,
+    "checks": 1,
+    "checks_failed": 0,
+    "seconds": 60.3
+   },
+   "error": ""
+  }
+ ],
+ "ledger": {
+  "queries": [
+   {
+    "id": "Q1",
+    "sql": "SELECT strftime(order_date, '%Y-%m') AS month, ROUND(SUM(revenue), 2) AS total_revenue, COUNT(*) AS order_count FROM shopco_sales GROUP BY 1 ORDER BY 1",
+    "purpose": "Plan step 1: Check overall monthly revenue trend across all months to see the March 2026 drop.",
+    "status": "ok",
+    "columns": [
+     "month",
+     "total_revenue",
+     "order_count"
+    ],
+    "rows": [
+     [
+      "2024-07",
+      235458.59,
+      1733
+     ],
+     [
+      "2024-08",
+      247996.1,
+      1805
+     ],
+     [
+      "2024-09",
+      226540.1,
+      1637
+     ],
+     [
+      "2024-10",
+      256331.86,
+      1796
+     ],
+     [
+      "2024-11",
+      273121.3,
+      2012
+     ],
+     [
+      "2024-12",
+      357913.12,
+      2464
+     ],
+     [
+      "2025-01",
+      226470.84,
+      1645
+     ],
+     [
+      "2025-02",
+      220938.47,
+      1569
+     ],
+     [
+      "2025-03",
+      232880.4,
+      1585
+     ],
+     [
+      "2025-04",
+      228665.82,
+      1682
+     ],
+     [
+      "2025-05",
+      228253.03,
+      1728
+     ],
+     [
+      "2025-06",
+      224759.26,
+      1560
+     ],
+     [
+      "2025-07",
+      231783.78,
+      1642
+     ],
+     [
+      "2025-08",
+      243674.2,
+      1709
+     ],
+     [
+      "2025-09",
+      239904.83,
+      1725
+     ],
+     [
+      "2025-10",
+      247337.56,
+      1789
+     ],
+     [
+      "2025-11",
+      266520.92,
+      1977
+     ],
+     [
+      "2025-12",
+      322787.63,
+      2422
+     ],
+     [
+      "2026-01",
+      220046.3,
+      1594
+     ],
+     [
+      "2026-02",
+      217867.55,
+      1578
+     ],
+     [
+      "2026-03",
+      158664.95,
+      1108
+     ],
+     [
+      "2026-04",
+      193507.27,
+      1301
+     ],
+     [
+      "2026-05",
+      189096.82,
+      1383
+     ],
+     [
+      "2026-06",
+      192384.34,
+      1288
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 6,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q2",
+    "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\nGROUP BY 1, 2\nORDER BY 1, 2",
+    "purpose": "Compare March 2026 vs March 2025 and Feb 2026 by region, channel, category, and returns to find what drove the drop.",
+    "status": "ok",
+    "columns": [
+     "month",
+     "region",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2025-03",
+      "East",
+      51938.63,
+      325
+     ],
+     [
+      "2025-03",
+      "North",
+      85310.31,
+      650
+     ],
+     [
+      "2025-03",
+      "South",
+      52283.23,
+      352
+     ],
+     [
+      "2025-03",
+      "West",
+      43348.23,
+      258
+     ],
+     [
+      "2026-02",
+      "East",
+      40407.37,
+      314
+     ],
+     [
+      "2026-02",
+      "North",
+      83352.93,
+      645
+     ],
+     [
+      "2026-02",
+      "South",
+      51197.22,
+      348
+     ],
+     [
+      "2026-02",
+      "West",
+      42910.03,
+      271
+     ],
+     [
+      "2026-03",
+      "East",
+      49212.98,
+      340
+     ],
+     [
+      "2026-03",
+      "North",
+      29551.01,
+      207
+     ],
+     [
+      "2026-03",
+      "South",
+      46086.4,
+      313
+     ],
+     [
+      "2026-03",
+      "West",
+      33814.56,
+      248
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 10,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q3",
+    "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  channel,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\nGROUP BY 1, 2\nORDER BY 1, 2",
+    "purpose": "Breakdown by channel for March 2025, Feb 2026, March 2026.",
+    "status": "ok",
+    "columns": [
+     "month",
+     "channel",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2025-03",
+      "Online",
+      130051.37,
+      859
+     ],
+     [
+      "2025-03",
+      "Partner",
+      34379.11,
+      239
+     ],
+     [
+      "2025-03",
+      "Store",
+      68449.92,
+      487
+     ],
+     [
+      "2026-02",
+      "Online",
+      115590.74,
+      838
+     ],
+     [
+      "2026-02",
+      "Partner",
+      33103.11,
+      246
+     ],
+     [
+      "2026-02",
+      "Store",
+      69173.7,
+      494
+     ],
+     [
+      "2026-03",
+      "Online",
+      85359.79,
+      591
+     ],
+     [
+      "2026-03",
+      "Partner",
+      22565.85,
+      156
+     ],
+     [
+      "2026-03",
+      "Store",
+      50739.31,
+      361
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 9,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q4",
+    "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  category,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\nGROUP BY 1, 2\nORDER BY 1, 2",
+    "purpose": "Breakdown by category for March 2025, Feb 2026, March 2026.",
+    "status": "ok",
+    "columns": [
+     "month",
+     "category",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2025-03",
+      "Apparel",
+      32504.28,
+      445
+     ],
+     [
+      "2025-03",
+      "Electronics",
+      121071.18,
+      447
+     ],
+     [
+      "2025-03",
+      "Home",
+      44052.65,
+      430
+     ],
+     [
+      "2025-03",
+      "Sports",
+      35252.29,
+      263
+     ],
+     [
+      "2026-02",
+      "Apparel",
+      35513.74,
+      475
+     ],
+     [
+      "2026-02",
+      "Electronics",
+      116464.62,
+      451
+     ],
+     [
+      "2026-02",
+      "Home",
+      42320.89,
+      431
+     ],
+     [
+      "2026-02",
+      "Sports",
+      23568.3,
+      221
+     ],
+     [
+      "2026-03",
+      "Apparel",
+      25444.86,
+      327
+     ],
+     [
+      "2026-03",
+      "Electronics",
+      80221.53,
+      324
+     ],
+     [
+      "2026-03",
+      "Home",
+      31260.01,
+      284
+     ],
+     [
+      "2026-03",
+      "Sports",
+      21738.55,
+      173
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 9,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q5",
+    "sql": "SELECT \n  order_date,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') = '2026-03'\nGROUP BY 1\nORDER BY 1",
+    "purpose": "Check daily order counts and revenue in March 2026 to see if there is a data gap or sudden drop mid-month.",
+    "status": "ok",
+    "columns": [
+     "order_date",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2026-03-01",
+      6089.05,
+      50
+     ],
+     [
+      "2026-03-02",
+      5571.97,
+      39
+     ],
+     [
+      "2026-03-03",
+      5388.06,
+      35
+     ],
+     [
+      "2026-03-04",
+      5033.89,
+      32
+     ],
+     [
+      "2026-03-05",
+      5576.78,
+      33
+     ],
+     [
+      "2026-03-06",
+      3907.39,
+      28
+     ],
+     [
+      "2026-03-07",
+      4704.16,
+      37
+     ],
+     [
+      "2026-03-08",
+      8667.42,
+      47
+     ],
+     [
+      "2026-03-09",
+      4013.06,
+      38
+     ],
+     [
+      "2026-03-10",
+      5520.48,
+      38
+     ],
+     [
+      "2026-03-11",
+      2894.67,
+      26
+     ],
+     [
+      "2026-03-12",
+      2405.63,
+      28
+     ],
+     [
+      "2026-03-13",
+      6397.62,
+      42
+     ],
+     [
+      "2026-03-14",
+      6768.34,
+      37
+     ],
+     [
+      "2026-03-15",
+      6376.67,
+      38
+     ],
+     [
+      "2026-03-16",
+      7585.85,
+      48
+     ],
+     [
+      "2026-03-17",
+      5632.34,
+      33
+     ],
+     [
+      "2026-03-18",
+      4784.64,
+      32
+     ],
+     [
+      "2026-03-19",
+      4851.57,
+      37
+     ],
+     [
+      "2026-03-20",
+      4943.93,
+      34
+     ],
+     [
+      "2026-03-21",
+      4569.89,
+      41
+     ],
+     [
+      "2026-03-22",
+      3599.97,
+      33
+     ],
+     [
+      "2026-03-23",
+      4423.55,
+      30
+     ],
+     [
+      "2026-03-24",
+      5520.5,
+      37
+     ],
+     [
+      "2026-03-25",
+      4682.46,
+      28
+     ],
+     [
+      "2026-03-26",
+      5013.71,
+      30
+     ],
+     [
+      "2026-03-27",
+      4100.85,
+      37
+     ],
+     [
+      "2026-03-28",
+      6106.19,
+      40
+     ],
+     [
+      "2026-03-29",
+      6586.76,
+      43
+     ],
+     [
+      "2026-03-30",
+      2571.84,
+      24
+     ],
+     [
+      "2026-03-31",
+      4375.71,
+      33
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 3,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q6",
+    "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE order_date >= '2025-10-01'\nGROUP BY 1, 2\nORDER BY 1, 2",
+    "purpose": "Check region comparison across all months (especially North region in March 2026 vs Feb 2026 / March 2025).",
+    "status": "ok",
+    "columns": [
+     "month",
+     "region",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2025-10",
+      "East",
+      46701.61,
+      349
+     ],
+     [
+      "2025-10",
+      "North",
+      99467.85,
+      750
+     ],
+     [
+      "2025-10",
+      "South",
+      56278.26,
+      393
+     ],
+     [
+      "2025-10",
+      "West",
+      44889.84,
+      297
+     ],
+     [
+      "2025-11",
+      "East",
+      52030.93,
+      390
+     ],
+     [
+      "2025-11",
+      "North",
+      100211.12,
+      809
+     ],
+     [
+      "2025-11",
+      "South",
+      65041.83,
+      448
+     ],
+     [
+      "2025-11",
+      "West",
+      49237.04,
+      330
+     ],
+     [
+      "2025-12",
+      "East",
+      70653.71,
+      495
+     ],
+     [
+      "2025-12",
+      "North",
+      126846.83,
+      1024
+     ],
+     [
+      "2025-12",
+      "South",
+      70217.44,
+      516
+     ],
+     [
+      "2025-12",
+      "West",
+      55069.65,
+      387
+     ],
+     [
+      "2026-01",
+      "East",
+      48068.34,
+      343
+     ],
+     [
+      "2026-01",
+      "North",
+      80833.73,
+      628
+     ],
+     [
+      "2026-01",
+      "South",
+      47418.99,
+      354
+     ],
+     [
+      "2026-01",
+      "West",
+      43725.24,
+      269
+     ],
+     [
+      "2026-02",
+      "East",
+      40407.37,
+      314
+     ],
+     [
+      "2026-02",
+      "North",
+      83352.93,
+      645
+     ],
+     [
+      "2026-02",
+      "South",
+      51197.22,
+      348
+     ],
+     [
+      "2026-02",
+      "West",
+      42910.03,
+      271
+     ],
+     [
+      "2026-03",
+      "East",
+      49212.98,
+      340
+     ],
+     [
+      "2026-03",
+      "North",
+      29551.01,
+      207
+     ],
+     [
+      "2026-03",
+      "South",
+      46086.4,
+      313
+     ],
+     [
+      "2026-03",
+      "West",
+      33814.56,
+      248
+     ],
+     [
+      "2026-04",
+      "East",
+      54521.79,
+      373
+     ],
+     [
+      "2026-04",
+      "North",
+      35339.46,
+      266
+     ],
+     [
+      "2026-04",
+      "South",
+      52698.51,
+      368
+     ],
+     [
+      "2026-04",
+      "West",
+      50947.51,
+      294
+     ],
+     [
+      "2026-05",
+      "East",
+      58822.3,
+      437
+     ],
+     [
+      "2026-05",
+      "North",
+      36460.2,
+      262
+     ],
+     [
+      "2026-05",
+      "South",
+      50843.27,
+      357
+     ],
+     [
+      "2026-05",
+      "West",
+      42971.05,
+      327
+     ],
+     [
+      "2026-06",
+      "East",
+      57384.84,
+      368
+     ],
+     [
+      "2026-06",
+      "North",
+      39128.15,
+      283
+     ],
+     [
+      "2026-06",
+      "South",
+      57644.65,
+      364
+     ],
+     [
+      "2026-06",
+      "West",
+      38226.7,
+      273
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 6,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q7",
+    "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  category,\n  product_sku,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') IN ('2025-03', '2026-02', '2026-03')\n  AND region = 'North'\nGROUP BY 1, 2, 3, 4\nORDER BY 1, 5 DESC",
+    "purpose": "Check product SKU level sales for North region in March 2026 vs March 2025 or Feb 2026.",
+    "status": "ok",
+    "columns": [
+     "month",
+     "region",
+     "category",
+     "product_sku",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2025-03",
+      "North",
+      "Electronics",
+      "EL-130",
+      20544.36,
+      37
+     ],
+     [
+      "2025-03",
+      "North",
+      "Electronics",
+      "EL-117",
+      12286.64,
+      42
+     ],
+     [
+      "2025-03",
+      "North",
+      "Sports",
+      "SP-409",
+      7602.68,
+      34
+     ],
+     [
+      "2025-03",
+      "North",
+      "Apparel",
+      "AP-322",
+      6526.69,
+      51
+     ],
+     [
+      "2025-03",
+      "North",
+      "Electronics",
+      "EL-101",
+      6260.39,
+      39
+     ],
+     [
+      "2025-03",
+      "North",
+      "Home",
+      "HM-238",
+      5611.88,
+      34
+     ],
+     [
+      "2025-03",
+      "North",
+      "Apparel",
+      "AP-305",
+      5176.98,
+      64
+     ],
+     [
+      "2025-03",
+      "North",
+      "Home",
+      "HM-214",
+      4541.12,
+      41
+     ],
+     [
+      "2025-03",
+      "North",
+      "Electronics",
+      "EL-145",
+      3550.68,
+      48
+     ],
+     [
+      "2025-03",
+      "North",
+      "Electronics",
+      "EL-122",
+      3009.94,
+      30
+     ],
+     [
+      "2025-03",
+      "North",
+      "Home",
+      "HM-201",
+      2171.59,
+      39
+     ],
+     [
+      "2025-03",
+      "North",
+      "Sports",
+      "SP-401",
+      2072.67,
+      26
+     ],
+     [
+      "2025-03",
+      "North",
+      "Home",
+      "HM-230",
+      1964.67,
+      44
+     ],
+     [
+      "2025-03",
+      "North",
+      "Apparel",
+      "AP-318",
+      1899.46,
+      47
+     ],
+     [
+      "2025-03",
+      "North",
+      "Apparel",
+      "AP-301",
+      1363.16,
+      47
+     ],
+     [
+      "2025-03",
+      "North",
+      "Sports",
+      "SP-415",
+      727.4,
+      27
+     ],
+     [
+      "2026-02",
+      "North",
+      "Electronics",
+      "EL-130",
+      18999.28,
+      38
+     ],
+     [
+      "2026-02",
+      "North",
+      "Electronics",
+      "EL-117",
+      12508.5,
+      38
+     ],
+     [
+      "2026-02",
+      "North",
+      "Home",
+      "HM-238",
+      6815.71,
+      48
+     ],
+     [
+      "2026-02",
+      "North",
+      "Electronics",
+      "EL-101",
+      6683.98,
+      42
+     ],
+     [
+      "2026-02",
+      "North",
+      "Sports",
+      "SP-409",
+      6515.71,
+      30
+     ],
+     [
+      "2026-02",
+      "North",
+      "Home",
+      "HM-214",
+      5684.91,
+      49
+     ],
+     [
+      "2026-02",
+      "North",
+      "Apparel",
+      "AP-322",
+      5341.65,
+      48
+     ],
+     [
+      "2026-02",
+      "North",
+      "Apparel",
+      "AP-305",
+      3421.31,
+      45
+     ],
+     [
+      "2026-02",
+      "North",
+      "Electronics",
+      "EL-122",
+      3011.24,
+      29
+     ],
+     [
+      "2026-02",
+      "North",
+      "Sports",
+      "SP-401",
+      2610.6,
+      30
+     ],
+     [
+      "2026-02",
+      "North",
+      "Home",
+      "HM-230",
+      2511.34,
+      49
+     ],
+     [
+      "2026-02",
+      "North",
+      "Home",
+      "HM-201",
+      2493.3,
+      41
+     ],
+     [
+      "2026-02",
+      "North",
+      "Electronics",
+      "EL-145",
+      2456.84,
+      32
+     ],
+     [
+      "2026-02",
+      "North",
+      "Apparel",
+      "AP-318",
+      1974.94,
+      46
+     ],
+     [
+      "2026-02",
+      "North",
+      "Apparel",
+      "AP-301",
+      1279.0,
+      44
+     ],
+     [
+      "2026-02",
+      "North",
+      "Sports",
+      "SP-415",
+      1044.62,
+      36
+     ],
+     [
+      "2026-03",
+      "North",
+      "Electronics",
+      "EL-130",
+      7524.9,
+      13
+     ],
+     [
+      "2026-03",
+      "North",
+      "Electronics",
+      "EL-117",
+      4464.47,
+      12
+     ],
+     [
+      "2026-03",
+      "North",
+      "Electronics",
+      "EL-101",
+      2442.97,
+      16
+     ],
+     [
+      "2026-03",
+      "North",
+      "Sports",
+      "SP-409",
+      2388.58,
+      9
+     ],
+     [
+      "2026-03",
+      "North",
+      "Apparel",
+      "AP-322",
+      2316.68,
+      15
+     ],
+     [
+      "2026-03",
+      "North",
+      "Home",
+      "HM-238",
+      2042.26,
+      15
+     ],
+     [
+      "2026-03",
+      "North",
+      "Electronics",
+      "EL-122",
+      1187.67,
+      12
+     ],
+     [
+      "2026-03",
+      "North",
+      "Apparel",
+      "AP-305",
+      1134.2,
+      13
+     ],
+     [
+      "2026-03",
+      "North",
+      "Electronics",
+      "EL-145",
+      1001.84,
+      13
+     ],
+     [
+      "2026-03",
+      "North",
+      "Sports",
+      "SP-401",
+      904.65,
+      9
+     ],
+     [
+      "2026-03",
+      "North",
+      "Apparel",
+      "AP-318",
+      876.52,
+      15
+     ],
+     [
+      "2026-03",
+      "North",
+      "Home",
+      "HM-201",
+      768.5,
+      13
+     ],
+     [
+      "2026-03",
+      "North",
+      "Home",
+      "HM-214",
+      716.11,
+      8
+     ],
+     [
+      "2026-03",
+      "North",
+      "Sports",
+      "SP-415",
+      674.78,
+      15
+     ],
+     [
+      "2026-03",
+      "North",
+      "Home",
+      "HM-230",
+      579.06,
+      16
+     ],
+     [
+      "2026-03",
+      "North",
+      "Apparel",
+      "AP-301",
+      527.82,
+      13
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 6,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q8",
+    "sql": "SELECT \n  order_date,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nWHERE strftime(order_date, '%Y-%m') = '2026-03'\nGROUP BY 1, 2\nORDER BY 1, 2",
+    "purpose": "Check daily order counts across all regions in March 2026 to see if North dropped on specific days.",
+    "status": "ok",
+    "columns": [
+     "order_date",
+     "region",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2026-03-01",
+      "East",
+      2684.04,
+      18
+     ],
+     [
+      "2026-03-01",
+      "North",
+      965.48,
+      8
+     ],
+     [
+      "2026-03-01",
+      "South",
+      1074.5,
+      11
+     ],
+     [
+      "2026-03-01",
+      "West",
+      1365.03,
+      13
+     ],
+     [
+      "2026-03-02",
+      "East",
+      1674.28,
+      11
+     ],
+     [
+      "2026-03-02",
+      "North",
+      1122.97,
+      9
+     ],
+     [
+      "2026-03-02",
+      "South",
+      1565.32,
+      11
+     ],
+     [
+      "2026-03-02",
+      "West",
+      1209.4,
+      8
+     ],
+     [
+      "2026-03-03",
+      "East",
+      1144.71,
+      9
+     ],
+     [
+      "2026-03-03",
+      "North",
+      149.03,
+      1
+     ],
+     [
+      "2026-03-03",
+      "South",
+      2578.87,
+      16
+     ],
+     [
+      "2026-03-03",
+      "West",
+      1515.45,
+      9
+     ],
+     [
+      "2026-03-04",
+      "East",
+      1977.5,
+      7
+     ],
+     [
+      "2026-03-04",
+      "North",
+      476.36,
+      7
+     ],
+     [
+      "2026-03-04",
+      "South",
+      1140.89,
+      9
+     ],
+     [
+      "2026-03-04",
+      "West",
+      1439.14,
+      9
+     ],
+     [
+      "2026-03-05",
+      "East",
+      1269.18,
+      9
+     ],
+     [
+      "2026-03-05",
+      "North",
+      1887.65,
+      9
+     ],
+     [
+      "2026-03-05",
+      "South",
+      1113.89,
+      8
+     ],
+     [
+      "2026-03-05",
+      "West",
+      1306.06,
+      7
+     ],
+     [
+      "2026-03-06",
+      "East",
+      2339.18,
+      14
+     ],
+     [
+      "2026-03-06",
+      "North",
+      153.13,
+      3
+     ],
+     [
+      "2026-03-06",
+      "South",
+      1251.19,
+      8
+     ],
+     [
+      "2026-03-06",
+      "West",
+      163.89,
+      3
+     ],
+     [
+      "2026-03-07",
+      "East",
+      2080.46,
+      12
+     ],
+     [
+      "2026-03-07",
+      "North",
+      399.93,
+      5
+     ],
+     [
+      "2026-03-07",
+      "South",
+      1542.68,
+      13
+     ],
+     [
+      "2026-03-07",
+      "West",
+      681.09,
+      7
+     ],
+     [
+      "2026-03-08",
+      "East",
+      1126.38,
+      13
+     ],
+     [
+      "2026-03-08",
+      "North",
+      1347.52,
+      9
+     ],
+     [
+      "2026-03-08",
+      "South",
+      3550.86,
+      16
+     ],
+     [
+      "2026-03-08",
+      "West",
+      2642.66,
+      9
+     ],
+     [
+      "2026-03-09",
+      "East",
+      715.24,
+      3
+     ],
+     [
+      "2026-03-09",
+      "North",
+      1048.07,
+      11
+     ],
+     [
+      "2026-03-09",
+      "South",
+      1346.77,
+      14
+     ],
+     [
+      "2026-03-09",
+      "West",
+      902.98,
+      10
+     ],
+     [
+      "2026-03-10",
+      "East",
+      1020.02,
+      10
+     ],
+     [
+      "2026-03-10",
+      "North",
+      2200.51,
+      12
+     ],
+     [
+      "2026-03-10",
+      "South",
+      1364.67,
+      11
+     ],
+     [
+      "2026-03-10",
+      "West",
+      935.28,
+      5
+     ],
+     [
+      "2026-03-11",
+      "East",
+      1360.99,
+      12
+     ],
+     [
+      "2026-03-11",
+      "North",
+      160.2,
+      2
+     ],
+     [
+      "2026-03-11",
+      "South",
+      903.0,
+      7
+     ],
+     [
+      "2026-03-11",
+      "West",
+      470.48,
+      5
+     ],
+     [
+      "2026-03-12",
+      "East",
+      857.6,
+      12
+     ],
+     [
+      "2026-03-12",
+      "North",
+      578.76,
+      5
+     ],
+     [
+      "2026-03-12",
+      "South",
+      434.61,
+      7
+     ],
+     [
+      "2026-03-12",
+      "West",
+      534.66,
+      4
+     ],
+     [
+      "2026-03-13",
+      "East",
+      1517.2,
+      13
+     ],
+     [
+      "2026-03-13",
+      "North",
+      996.88,
+      9
+     ],
+     [
+      "2026-03-13",
+      "South",
+      2459.52,
+      8
+     ],
+     [
+      "2026-03-13",
+      "West",
+      1424.02,
+      12
+     ],
+     [
+      "2026-03-14",
+      "East",
+      2192.46,
+      13
+     ],
+     [
+      "2026-03-14",
+      "North",
+      942.38,
+      5
+     ],
+     [
+      "2026-03-14",
+      "South",
+      1777.95,
+      9
+     ],
+     [
+      "2026-03-14",
+      "West",
+      1855.55,
+      10
+     ],
+     [
+      "2026-03-15",
+      "East",
+      1304.66,
+      8
+     ],
+     [
+      "2026-03-15",
+      "North",
+      1273.1,
+      9
+     ],
+     [
+      "2026-03-15",
+      "South",
+      2829.51,
+      11
+     ],
+     [
+      "2026-03-15",
+      "West",
+      969.4,
+      10
+     ],
+     [
+      "2026-03-16",
+      "East",
+      2461.86,
+      16
+     ],
+     [
+      "2026-03-16",
+      "North",
+      1926.88,
+      10
+     ],
+     [
+      "2026-03-16",
+      "South",
+      2412.12,
+      13
+     ],
+     [
+      "2026-03-16",
+      "West",
+      784.99,
+      9
+     ],
+     [
+      "2026-03-17",
+      "East",
+      2345.31,
+      11
+     ],
+     [
+      "2026-03-17",
+      "North",
+      134.86,
+      3
+     ],
+     [
+      "2026-03-17",
+      "South",
+      1811.14,
+      11
+     ],
+     [
+      "2026-03-17",
+      "West",
+      1341.03,
+      8
+     ],
+     [
+      "2026-03-18",
+      "East",
+      313.98,
+      5
+     ],
+     [
+      "2026-03-18",
+      "North",
+      595.86,
+      6
+     ],
+     [
+      "2026-03-18",
+      "South",
+      2318.67,
+      11
+     ],
+     [
+      "2026-03-18",
+      "West",
+      1556.13,
+      10
+     ],
+     [
+      "2026-03-19",
+      "East",
+      1636.92,
+      12
+     ],
+     [
+      "2026-03-19",
+      "North",
+      707.86,
+      8
+     ],
+     [
+      "2026-03-19",
+      "South",
+      1596.49,
+      9
+     ],
+     [
+      "2026-03-19",
+      "West",
+      910.3,
+      8
+     ],
+     [
+      "2026-03-20",
+      "East",
+      809.74,
+      8
+     ],
+     [
+      "2026-03-20",
+      "North",
+      1031.17,
+      8
+     ],
+     [
+      "2026-03-20",
+      "South",
+      1105.33,
+      10
+     ],
+     [
+      "2026-03-20",
+      "West",
+      1997.69,
+      8
+     ],
+     [
+      "2026-03-21",
+      "East",
+      1142.25,
+      9
+     ],
+     [
+      "2026-03-21",
+      "North",
+      732.48,
+      6
+     ],
+     [
+      "2026-03-21",
+      "South",
+      883.03,
+      10
+     ],
+     [
+      "2026-03-21",
+      "West",
+      1812.13,
+      16
+     ],
+     [
+      "2026-03-22",
+      "East",
+      1646.6,
+      14
+     ],
+     [
+      "2026-03-22",
+      "North",
+      599.89,
+      4
+     ],
+     [
+      "2026-03-22",
+      "South",
+      1022.05,
+      11
+     ],
+     [
+      "2026-03-22",
+      "West",
+      331.43,
+      4
+     ],
+     [
+      "2026-03-23",
+      "East",
+      2176.35,
+      10
+     ],
+     [
+      "2026-03-23",
+      "North",
+      895.92,
+      6
+     ],
+     [
+      "2026-03-23",
+      "South",
+      802.32,
+      7
+     ],
+     [
+      "2026-03-23",
+      "West",
+      548.96,
+      7
+     ],
+     [
+      "2026-03-24",
+      "East",
+      2590.72,
+      13
+     ],
+     [
+      "2026-03-24",
+      "North",
+      891.82,
+      6
+     ],
+     [
+      "2026-03-24",
+      "South",
+      1122.94,
+      11
+     ],
+     [
+      "2026-03-24",
+      "West",
+      915.02,
+      7
+     ],
+     [
+      "2026-03-25",
+      "East",
+      1496.4,
+      7
+     ],
+     [
+      "2026-03-25",
+      "North",
+      835.94,
+      6
+     ],
+     [
+      "2026-03-25",
+      "South",
+      1764.58,
+      11
+     ],
+     [
+      "2026-03-25",
+      "West",
+      585.54,
+      4
+     ],
+     [
+      "2026-03-26",
+      "East",
+      1969.86,
+      9
+     ],
+     [
+      "2026-03-26",
+      "North",
+      679.23,
+      4
+     ],
+     [
+      "2026-03-26",
+      "South",
+      1517.29,
+      7
+     ],
+     [
+      "2026-03-26",
+      "West",
+      847.33,
+      10
+     ],
+     [
+      "2026-03-27",
+      "East",
+      909.25,
+      11
+     ],
+     [
+      "2026-03-27",
+      "North",
+      599.26,
+      6
+     ],
+     [
+      "2026-03-27",
+      "South",
+      1391.9,
+      13
+     ],
+     [
+      "2026-03-27",
+      "West",
+      1200.44,
+      7
+     ],
+     [
+      "2026-03-28",
+      "East",
+      2785.41,
+      16
+     ],
+     [
+      "2026-03-28",
+      "North",
+      2105.37,
+      8
+     ],
+     [
+      "2026-03-28",
+      "South",
+      647.28,
+      9
+     ],
+     [
+      "2026-03-28",
+      "West",
+      568.13,
+      7
+     ],
+     [
+      "2026-03-29",
+      "East",
+      1341.79,
+      14
+     ],
+     [
+      "2026-03-29",
+      "North",
+      2331.49,
+      8
+     ],
+     [
+      "2026-03-29",
+      "South",
+      1206.91,
+      11
+     ],
+     [
+      "2026-03-29",
+      "West",
+      1706.57,
+      10
+     ],
+     [
+      "2026-03-30",
+      "East",
+      1377.11,
+      12
+     ],
+     [
+      "2026-03-30",
+      "North",
+      664.09,
+      5
+     ],
+     [
+      "2026-03-30",
+      "South",
+      166.42,
+      2
+     ],
+     [
+      "2026-03-30",
+      "West",
+      364.22,
+      5
+     ],
+     [
+      "2026-03-31",
+      "East",
+      945.53,
+      9
+     ],
+     [
+      "2026-03-31",
+      "North",
+      1116.92,
+      9
+     ],
+     [
+      "2026-03-31",
+      "South",
+      1383.7,
+      8
+     ],
+     [
+      "2026-03-31",
+      "West",
+      929.56,
+      7
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 8,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q9",
+    "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  ROUND(SUM(revenue), 2) AS revenue,\n  COUNT(*) AS orders\nFROM shopco_sales\nGROUP BY 1\nORDER BY 1",
+    "purpose": "Let's check monthly total revenue across the entire dataset to understand baseline seasonality and year-over-year changes clearly.",
+    "status": "ok",
+    "columns": [
+     "month",
+     "revenue",
+     "orders"
+    ],
+    "rows": [
+     [
+      "2024-07",
+      235458.59,
+      1733
+     ],
+     [
+      "2024-08",
+      247996.1,
+      1805
+     ],
+     [
+      "2024-09",
+      226540.1,
+      1637
+     ],
+     [
+      "2024-10",
+      256331.86,
+      1796
+     ],
+     [
+      "2024-11",
+      273121.3,
+      2012
+     ],
+     [
+      "2024-12",
+      357913.12,
+      2464
+     ],
+     [
+      "2025-01",
+      226470.84,
+      1645
+     ],
+     [
+      "2025-02",
+      220938.47,
+      1569
+     ],
+     [
+      "2025-03",
+      232880.4,
+      1585
+     ],
+     [
+      "2025-04",
+      228665.82,
+      1682
+     ],
+     [
+      "2025-05",
+      228253.03,
+      1728
+     ],
+     [
+      "2025-06",
+      224759.26,
+      1560
+     ],
+     [
+      "2025-07",
+      231783.78,
+      1642
+     ],
+     [
+      "2025-08",
+      243674.2,
+      1709
+     ],
+     [
+      "2025-09",
+      239904.83,
+      1725
+     ],
+     [
+      "2025-10",
+      247337.56,
+      1789
+     ],
+     [
+      "2025-11",
+      266520.92,
+      1977
+     ],
+     [
+      "2025-12",
+      322787.63,
+      2422
+     ],
+     [
+      "2026-01",
+      220046.3,
+      1594
+     ],
+     [
+      "2026-02",
+      217867.55,
+      1578
+     ],
+     [
+      "2026-03",
+      158664.95,
+      1108
+     ],
+     [
+      "2026-04",
+      193507.27,
+      1301
+     ],
+     [
+      "2026-05",
+      189096.82,
+      1383
+     ],
+     [
+      "2026-06",
+      192384.34,
+      1288
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 9,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q10",
+    "sql": "SELECT \n  strftime(order_date, '%Y-%m') AS month,\n  region,\n  ROUND(SUM(revenue), 2) AS revenue\nFROM shopco_sales\nGROUP BY 1, 2\nORDER BY 1, 2",
+    "purpose": "Check monthly revenue by region to see if the drop in March 2026 is part of a broader shift or specific to certain regions/categories.",
+    "status": "ok",
+    "columns": [
+     "month",
+     "region",
+     "revenue"
+    ],
+    "rows": [
+     [
+      "2024-07",
+      "East",
+      48849.28
+     ],
+     [
+      "2024-07",
+      "North",
+      85670.04
+     ],
+     [
+      "2024-07",
+      "South",
+      57670.86
+     ],
+     [
+      "2024-07",
+      "West",
+      43268.41
+     ],
+     [
+      "2024-08",
+      "East",
+      59456.7
+     ],
+     [
+      "2024-08",
+      "North",
+      88729.05
+     ],
+     [
+      "2024-08",
+      "South",
+      56914.69
+     ],
+     [
+      "2024-08",
+      "West",
+      42895.66
+     ],
+     [
+      "2024-09",
+      "East",
+      44732.66
+     ],
+     [
+      "2024-09",
+      "North",
+      80568.96
+     ],
+     [
+      "2024-09",
+      "South",
+      58406.37
+     ],
+     [
+      "2024-09",
+      "West",
+      42832.11
+     ],
+     [
+      "2024-10",
+      "East",
+      57517.24
+     ],
+     [
+      "2024-10",
+      "North",
+      95346.43
+     ],
+     [
+      "2024-10",
+      "South",
+      61400.85
+     ],
+     [
+      "2024-10",
+      "West",
+      42067.34
+     ],
+     [
+      "2024-11",
+      "East",
+      74212.95
+     ],
+     [
+      "2024-11",
+      "North",
+      90813.25
+     ],
+     [
+      "2024-11",
+      "South",
+      61392.93
+     ],
+     [
+      "2024-11",
+      "West",
+      46702.17
+     ],
+     [
+      "2024-12",
+      "East",
+      76764.86
+     ],
+     [
+      "2024-12",
+      "North",
+      131810.18
+     ],
+     [
+      "2024-12",
+      "South",
+      89018.78
+     ],
+     [
+      "2024-12",
+      "West",
+      60319.3
+     ],
+     [
+      "2025-01",
+      "East",
+      47291.69
+     ],
+     [
+      "2025-01",
+      "North",
+      81328.51
+     ],
+     [
+      "2025-01",
+      "South",
+      57149.03
+     ],
+     [
+      "2025-01",
+      "West",
+      40701.61
+     ],
+     [
+      "2025-02",
+      "East",
+      52785.74
+     ],
+     [
+      "2025-02",
+      "North",
+      76400.76
+     ],
+     [
+      "2025-02",
+      "South",
+      49538.28
+     ],
+     [
+      "2025-02",
+      "West",
+      42213.69
+     ],
+     [
+      "2025-03",
+      "East",
+      51938.63
+     ],
+     [
+      "2025-03",
+      "North",
+      85310.31
+     ],
+     [
+      "2025-03",
+      "South",
+      52283.23
+     ],
+     [
+      "2025-03",
+      "West",
+      43348.23
+     ],
+     [
+      "2025-04",
+      "East",
+      48057.58
+     ],
+     [
+      "2025-04",
+      "North",
+      91387.04
+     ],
+     [
+      "2025-04",
+      "South",
+      47810.96
+     ],
+     [
+      "2025-04",
+      "West",
+      41410.24
+     ],
+     [
+      "2025-05",
+      "East",
+      49094.28
+     ],
+     [
+      "2025-05",
+      "North",
+      82122.27
+     ],
+     [
+      "2025-05",
+      "South",
+      55744.14
+     ],
+     [
+      "2025-05",
+      "West",
+      41292.34
+     ],
+     [
+      "2025-06",
+      "East",
+      36026.43
+     ],
+     [
+      "2025-06",
+      "North",
+      86279.31
+     ],
+     [
+      "2025-06",
+      "South",
+      63113.26
+     ],
+     [
+      "2025-06",
+      "West",
+      39340.26
+     ],
+     [
+      "2025-07",
+      "East",
+      49051.74
+     ],
+     [
+      "2025-07",
+      "North",
+      82296.48
+     ],
+     [
+      "2025-07",
+      "South",
+      59198.78
+     ],
+     [
+      "2025-07",
+      "West",
+      41236.78
+     ],
+     [
+      "2025-08",
+      "East",
+      63673.53
+     ],
+     [
+      "2025-08",
+      "North",
+      86680.68
+     ],
+     [
+      "2025-08",
+      "South",
+      48059.72
+     ],
+     [
+      "2025-08",
+      "West",
+      45260.27
+     ],
+     [
+      "2025-09",
+      "East",
+      52102.07
+     ],
+     [
+      "2025-09",
+      "North",
+      93001.39
+     ],
+     [
+      "2025-09",
+      "South",
+      52931.57
+     ],
+     [
+      "2025-09",
+      "West",
+      41869.8
+     ],
+     [
+      "2025-10",
+      "East",
+      46701.61
+     ],
+     [
+      "2025-10",
+      "North",
+      99467.85
+     ],
+     [
+      "2025-10",
+      "South",
+      56278.26
+     ],
+     [
+      "2025-10",
+      "West",
+      44889.84
+     ],
+     [
+      "2025-11",
+      "East",
+      52030.93
+     ],
+     [
+      "2025-11",
+      "North",
+      100211.12
+     ],
+     [
+      "2025-11",
+      "South",
+      65041.83
+     ],
+     [
+      "2025-11",
+      "West",
+      49237.04
+     ],
+     [
+      "2025-12",
+      "East",
+      70653.71
+     ],
+     [
+      "2025-12",
+      "North",
+      126846.83
+     ],
+     [
+      "2025-12",
+      "South",
+      70217.44
+     ],
+     [
+      "2025-12",
+      "West",
+      55069.65
+     ],
+     [
+      "2026-01",
+      "East",
+      48068.34
+     ],
+     [
+      "2026-01",
+      "North",
+      80833.73
+     ],
+     [
+      "2026-01",
+      "South",
+      47418.99
+     ],
+     [
+      "2026-01",
+      "West",
+      43725.24
+     ],
+     [
+      "2026-02",
+      "East",
+      40407.37
+     ],
+     [
+      "2026-02",
+      "North",
+      83352.93
+     ],
+     [
+      "2026-02",
+      "South",
+      51197.22
+     ],
+     [
+      "2026-02",
+      "West",
+      42910.03
+     ],
+     [
+      "2026-03",
+      "East",
+      49212.98
+     ],
+     [
+      "2026-03",
+      "North",
+      29551.01
+     ],
+     [
+      "2026-03",
+      "South",
+      46086.4
+     ],
+     [
+      "2026-03",
+      "West",
+      33814.56
+     ],
+     [
+      "2026-04",
+      "East",
+      54521.79
+     ],
+     [
+      "2026-04",
+      "North",
+      35339.46
+     ],
+     [
+      "2026-04",
+      "South",
+      52698.51
+     ],
+     [
+      "2026-04",
+      "West",
+      50947.51
+     ],
+     [
+      "2026-05",
+      "East",
+      58822.3
+     ],
+     [
+      "2026-05",
+      "North",
+      36460.2
+     ],
+     [
+      "2026-05",
+      "South",
+      50843.27
+     ],
+     [
+      "2026-05",
+      "West",
+      42971.05
+     ],
+     [
+      "2026-06",
+      "East",
+      57384.84
+     ],
+     [
+      "2026-06",
+      "North",
+      39128.15
+     ],
+     [
+      "2026-06",
+      "South",
+      57644.65
+     ],
+     [
+      "2026-06",
+      "West",
+      38226.7
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 7,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q11",
+    "sql": "SELECT SUM(revenue) AS total_rev FROM shopco_sales",
+    "purpose": "Verify sum of monthly revenues equals total dataset revenue.",
+    "status": "ok",
+    "columns": [
+     "total_rev"
+    ],
+    "rows": [
+     [
+      5682905.039999952
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 1,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q12",
+    "sql": "SELECT \n  m1.month AS prev_month,\n  m1.total_revenue AS prev_revenue,\n  m2.month AS current_month,\n  m2.total_revenue AS curr_revenue,\n  ROUND((m2.total_revenue - m1.total_revenue) / m1.total_revenue * 100.1, 2) AS mom_pct_change,\n  ROUND(m2.total_revenue - m1.total_revenue, 2) AS rev_diff\nFROM (SELECT strftime(order_date, '%Y-%m') AS month, SUM(revenue) AS total_revenue FROM shopco_sales GROUP BY 1) m1\nJOIN (SELECT strftime(order_date, '%Y-%m') AS month, SUM(revenue) AS total_revenue FROM shopco_sales GROUP BY 1) m2\n  ON m2.month = '2026-03' AND m1.month IN ('2026-02', '2025-03')",
+    "purpose": "Get exact percentage drop in March 2026 vs Feb 2026 and March 2025, and North region's share of the drop.",
+    "status": "ok",
+    "columns": [
+     "prev_month",
+     "prev_revenue",
+     "current_month",
+     "curr_revenue",
+     "mom_pct_change",
+     "rev_diff"
+    ],
+    "rows": [
+     [
+      "2025-03",
+      232880.39999999973,
+      "2026-03",
+      158664.95000000007,
+      -31.9,
+      -74215.45
+     ],
+     [
+      "2026-02",
+      217867.55000000005,
+      "2026-03",
+      158664.95000000007,
+      -27.2,
+      -59202.6
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 11,
+    "error": "",
+    "repair_of": null
+   },
+   {
+    "id": "Q13",
+    "sql": "SELECT \n  r25.region,\n  ROUND(r25.revenue, 2) AS rev_2025_03,\n  ROUND(r26.revenue, 2) AS rev_2026_03,\n  ROUND(r26.revenue - r25.revenue, 2) AS diff,\n  ROUND((r26.revenue - r25.revenue) / r25.revenue * 100, 1) AS pct_change\nFROM \n  (SELECT region, SUM(revenue) AS revenue FROM shopco_sales WHERE strftime(order_date, '%Y-%m') = '2025-03' GROUP BY 1) r25\nJOIN \n  (SELECT region, SUM(revenue) AS revenue FROM shopco_sales WHERE strftime(order_date, '%Y-%m') = '2026-03' GROUP BY 1) r26\n  ON r25.region = r26.region\nORDER BY diff ASC",
+    "purpose": "Get exact regional contribution to the March 2026 drop compared to March 2025.",
+    "status": "ok",
+    "columns": [
+     "region",
+     "rev_2025_03",
+     "rev_2026_03",
+     "diff",
+     "pct_change"
+    ],
+    "rows": [
+     [
+      "North",
+      85310.31,
+      29551.01,
+      -55759.3,
+      -65.4
+     ],
+     [
+      "West",
+      43348.23,
+      33814.56,
+      -9533.67,
+      -22.0
+     ],
+     [
+      "South",
+      52283.23,
+      46086.4,
+      -6196.83,
+      -11.9
+     ],
+     [
+      "East",
+      51938.63,
+      49212.98,
+      -2725.65,
+      -5.2
+     ]
+    ],
+    "truncated": false,
+    "elapsed_ms": 9,
+    "error": "",
+    "repair_of": null
+   }
+  ],
+  "charts": [
+   {
+    "id": "C1",
+    "type": "line",
+    "title": "Monthly Revenue Trend (July 2024 - June 2026)",
+    "query_id": "Q1",
+    "x": "month",
+    "y": [
+     "total_revenue"
+    ],
+    "series": null,
+    "x_label": "month",
+    "y_label": "Revenue ($)",
+    "data": [
+     {
+      "month": "2024-07",
+      "total_revenue": 235458.59
+     },
+     {
+      "month": "2024-08",
+      "total_revenue": 247996.1
+     },
+     {
+      "month": "2024-09",
+      "total_revenue": 226540.1
+     },
+     {
+      "month": "2024-10",
+      "total_revenue": 256331.86
+     },
+     {
+      "month": "2024-11",
+      "total_revenue": 273121.3
+     },
+     {
+      "month": "2024-12",
+      "total_revenue": 357913.12
+     },
+     {
+      "month": "2025-01",
+      "total_revenue": 226470.84
+     },
+     {
+      "month": "2025-02",
+      "total_revenue": 220938.47
+     },
+     {
+      "month": "2025-03",
+      "total_revenue": 232880.4
+     },
+     {
+      "month": "2025-04",
+      "total_revenue": 228665.82
+     },
+     {
+      "month": "2025-05",
+      "total_revenue": 228253.03
+     },
+     {
+      "month": "2025-06",
+      "total_revenue": 224759.26
+     },
+     {
+      "month": "2025-07",
+      "total_revenue": 231783.78
+     },
+     {
+      "month": "2025-08",
+      "total_revenue": 243674.2
+     },
+     {
+      "month": "2025-09",
+      "total_revenue": 239904.83
+     },
+     {
+      "month": "2025-10",
+      "total_revenue": 247337.56
+     },
+     {
+      "month": "2025-11",
+      "total_revenue": 266520.92
+     },
+     {
+      "month": "2025-12",
+      "total_revenue": 322787.63
+     },
+     {
+      "month": "2026-01",
+      "total_revenue": 220046.3
+     },
+     {
+      "month": "2026-02",
+      "total_revenue": 217867.55
+     },
+     {
+      "month": "2026-03",
+      "total_revenue": 158664.95
+     },
+     {
+      "month": "2026-04",
+      "total_revenue": 193507.27
+     },
+     {
+      "month": "2026-05",
+      "total_revenue": 189096.82
+     },
+     {
+      "month": "2026-06",
+      "total_revenue": 192384.34
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "type": "bar",
+    "title": "Monthly Revenue by Region (Oct 2025 - June 2026)",
+    "query_id": "Q6",
+    "x": "month",
+    "y": [
+     "revenue"
+    ],
+    "series": "region",
+    "x_label": "Month",
+    "y_label": "Revenue ($)",
+    "data": [
+     {
+      "month": "2025-10",
+      "revenue": 46701.61,
+      "region": "East"
+     },
+     {
+      "month": "2025-10",
+      "revenue": 99467.85,
+      "region": "North"
+     },
+     {
+      "month": "2025-10",
+      "revenue": 56278.26,
+      "region": "South"
+     },
+     {
+      "month": "2025-10",
+      "revenue": 44889.84,
+      "region": "West"
+     },
+     {
+      "month": "2025-11",
+      "revenue": 52030.93,
+      "region": "East"
+     },
+     {
+      "month": "2025-11",
+      "revenue": 100211.12,
+      "region": "North"
+     },
+     {
+      "month": "2025-11",
+      "revenue": 65041.83,
+      "region": "South"
+     },
+     {
+      "month": "2025-11",
+      "revenue": 49237.04,
+      "region": "West"
+     },
+     {
+      "month": "2025-12",
+      "revenue": 70653.71,
+      "region": "East"
+     },
+     {
+      "month": "2025-12",
+      "revenue": 126846.83,
+      "region": "North"
+     },
+     {
+      "month": "2025-12",
+      "revenue": 70217.44,
+      "region": "South"
+     },
+     {
+      "month": "2025-12",
+      "revenue": 55069.65,
+      "region": "West"
+     },
+     {
+      "month": "2026-01",
+      "revenue": 48068.34,
+      "region": "East"
+     },
+     {
+      "month": "2026-01",
+      "revenue": 80833.73,
+      "region": "North"
+     },
+     {
+      "month": "2026-01",
+      "revenue": 47418.99,
+      "region": "South"
+     },
+     {
+      "month": "2026-01",
+      "revenue": 43725.24,
+      "region": "West"
+     },
+     {
+      "month": "2026-02",
+      "revenue": 40407.37,
+      "region": "East"
+     },
+     {
+      "month": "2026-02",
+      "revenue": 83352.93,
+      "region": "North"
+     },
+     {
+      "month": "2026-02",
+      "revenue": 51197.22,
+      "region": "South"
+     },
+     {
+      "month": "2026-02",
+      "revenue": 42910.03,
+      "region": "West"
+     },
+     {
+      "month": "2026-03",
+      "revenue": 49212.98,
+      "region": "East"
+     },
+     {
+      "month": "2026-03",
+      "revenue": 29551.01,
+      "region": "North"
+     },
+     {
+      "month": "2026-03",
+      "revenue": 46086.4,
+      "region": "South"
+     },
+     {
+      "month": "2026-03",
+      "revenue": 33814.56,
+      "region": "West"
+     },
+     {
+      "month": "2026-04",
+      "revenue": 54521.79,
+      "region": "East"
+     },
+     {
+      "month": "2026-04",
+      "revenue": 35339.46,
+      "region": "North"
+     },
+     {
+      "month": "2026-04",
+      "revenue": 52698.51,
+      "region": "South"
+     },
+     {
+      "month": "2026-04",
+      "revenue": 50947.51,
+      "region": "West"
+     },
+     {
+      "month": "2026-05",
+      "revenue": 58822.3,
+      "region": "East"
+     },
+     {
+      "month": "2026-05",
+      "revenue": 36460.2,
+      "region": "North"
+     },
+     {
+      "month": "2026-05",
+      "revenue": 50843.27,
+      "region": "South"
+     },
+     {
+      "month": "2026-05",
+      "revenue": 42971.05,
+      "region": "West"
+     },
+     {
+      "month": "2026-06",
+      "revenue": 57384.84,
+      "region": "East"
+     },
+     {
+      "month": "2026-06",
+      "revenue": 39128.15,
+      "region": "North"
+     },
+     {
+      "month": "2026-06",
+      "revenue": 57644.65,
+      "region": "South"
+     },
+     {
+      "month": "2026-06",
+      "revenue": 38226.7,
+      "region": "West"
+     }
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "id": "V1",
+    "description": "Sum of monthly revenues matches dataset total revenue",
+    "passed": true,
+    "expected": 5682905.039999952,
+    "actual": 5682905.04,
+    "detail": "sum(Q9.revenue) = 5,682,905.0400 vs Q11.total_rev = 5,682,905.0400 (difference 0.0000)",
+    "evidence": [
+     "Q9",
+     "Q11"
+    ]
+   }
+  ]
+ },
+ "report": {
+  "title": "Analysis of Revenue Drop in March 2026",
+  "summary": "Revenue dropped sharply in March 2026 to $158,664.95\u2014a 27.2% decrease from February 2026 and 31.9% below March 2025. This downturn was almost entirely driven by an anomalous collapse in the North region, where revenue plunged 65.4% year-over-year and order counts dropped from 650 to 207, led by steep declines in Electronics and Apparel.",
+  "findings": [
+   {
+    "headline": "Revenue dropped significantly to $158,664.95 in March 2026, down 27.2% from February 2026.",
+    "detail": "Total revenue fell from $217,867.55 in February 2026 and $232,880.40 in March 2025 down to $158,664.95 in March 2026, representing a month-over-month drop of 27.2% and a year-over-year drop of 31.9%.",
+    "kind": "insight",
+    "evidence": [
+     "Q1",
+     "Q12"
+    ],
+    "invalid_evidence": [],
+    "chart_ids": [
+     "C1",
+     "C2"
+    ],
+    "ungrounded_numbers": []
+   },
+   {
+    "headline": "The North region drove 75.1% of the drop, collapsing by 65.4% year-over-year in March 2026.",
+    "detail": "The severe revenue decline was heavily concentrated in the North region, where revenue plunged by $55,759.30 (-65.4%) compared to March 2025, accounting for 75.1% of the total year-over-year drop across the entire business.",
+    "kind": "insight",
+    "evidence": [
+     "Q2",
+     "Q13"
+    ],
+    "invalid_evidence": [],
+    "chart_ids": [
+     "C2"
+    ],
+    "ungrounded_numbers": [
+     "75.1%",
+     "75.1%"
+    ]
+   },
+   {
+    "headline": "North region order volume fell from 650 to 207 orders, led by steep declines in Electronics and Apparel.",
+    "detail": "Across categories in the North region, Electronics suffered the sharpest absolute decline (falling by over $27,000 year-over-year), while order volume in the North region dropped from 650 orders in March 2025 to 207 orders in March 2026.",
+    "kind": "insight",
+    "evidence": [
+     "Q2",
+     "Q4",
+     "Q7"
+    ],
+    "invalid_evidence": [],
+    "chart_ids": [
+     "C2"
+    ],
+    "ungrounded_numbers": [
+     "$27,000"
+    ]
+   }
+  ],
+  "recommendations": [
+   {
+    "text": "Investigate sales operations and customer accounts in the North region during March 2026 to determine whether regional account management issues, distribution disruptions, or client loss caused the 65.4% drop.",
+    "evidence": [
+     "Q2",
+     "Q13"
+    ]
+   },
+   {
+    "text": "Review Electronics and Apparel pricing and promotional strategies in the North region to see if competitive pressures or supply constraints contributed to the slump.",
+    "evidence": [
+     "Q4",
+     "Q7"
+    ]
+   }
+  ],
+  "data_quality_notes": [
+   "Data spans 24 months from July 2024 through June 2026.",
+   "Customer segment has 1,056 null values (2.59%), but this does not affect monthly revenue totals."
+  ],
+  "limitations": [
+   "The dataset provides transaction records but does not contain external market factors, regional marketing campaign data, or operational logs to explain why North region demand plummeted."
+  ],
+  "partial": false
+ },
+ "grounding": {
+  "checked": 27,
+  "grounded": 24,
+  "rate": 0.8889,
+  "ungrounded": [
+   {
+    "text": "75.1%"
+   },
+   {
+    "text": "75.1%"
+   },
+   {
+    "text": "$27,000"
+   }
+  ]
+ },
+ "stats": {
+  "llm_calls": 7,
+  "cached_llm_calls": 0,
+  "input_tokens": 55996,
+  "output_tokens": 2975,
+  "queries": 13,
+  "failed_queries": 0,
+  "blocked_queries": 0,
+  "repaired_queries": 0,
+  "charts": 2,
+  "checks": 1,
+  "checks_failed": 0,
+  "seconds": 60.3
+ },
+ "error": ""
+}

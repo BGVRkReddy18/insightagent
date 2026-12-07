@@ -107,7 +107,8 @@ class AnalystAgent:
     # ------------------------------------------------------------------ internals
     def emit(self, type_: str, payload: dict[str, Any] | None = None) -> None:
         self._seq += 1
-        ev = {"seq": self._seq, "t": round(time.monotonic() - self._t0, 2), "type": type_, **(payload or {})}
+        # payload first, so a payload field can never overwrite the event's own seq/t/type
+        ev = {**(payload or {}), "seq": self._seq, "t": round(time.monotonic() - self._t0, 2), "type": type_}
         self._rec.events.append(ev)
         if self.on_event:
             self.on_event(ev)

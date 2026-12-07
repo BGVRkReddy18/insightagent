@@ -9,6 +9,7 @@ import asyncio
 import json
 import shutil
 import tempfile
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +35,7 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origin_list, allo
 runs = RunManager(settings)
 
 DEMO_DIR = settings.samples_dir / "demo_runs"
+_sample_lock = threading.Lock()  # two requests must not build the same sample database at once
 
 
 # ------------------------------------------------------------------ helpers
@@ -48,11 +50,12 @@ def _sample_dataset(key: str):
     if entry is None:
         raise HTTPException(404, f"Unknown sample '{key}'.")
     ds_id = f"sample-{key}"
-    try:
-        return get_dataset(ds_id)
-    except DatasetError:
-        return ingest_file(settings.samples_dir / entry["file"], entry["table_name"], source="sample",
-                           dataset_id=ds_id)
+    with _sample_lock:
+        try:
+            return get_dataset(ds_id)
+        except DatasetError:
+            return ingest_file(settings.samples_dir / entry["file"], entry["table_name"], source="sample",
+                               dataset_id=ds_id)
 
 
 def _profile(ds) -> dict[str, Any]:

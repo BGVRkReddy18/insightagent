@@ -95,6 +95,9 @@ def test_agent_full_run(shopco, key):
     # the agent's numbers equal the answer key
     assert q["Q2"]["rows"][0][0] == pytest.approx(_fact(key, "total_change_pct_mar_vs_feb"), abs=0.05)
 
+    chart_ev = next(e for e in events if e["type"] == "chart")  # the chart's own type must not overwrite it
+    assert chart_ev["chart_type"] == "bar" and chart_ev["id"] == "C1"
+
     f1, f2 = rec.report["findings"]
     assert f1["evidence"] == ["Q1", "Q2"] and f1["invalid_evidence"] == ["Q99"] and f1["chart_ids"] == ["C1"]
     assert f1["ungrounded_numbers"] == []

@@ -165,7 +165,7 @@ class ToolBox:
         spec = ChartSpec(cid, chart_type, title, q.id, x, ys, series or None, x_label or x,
                          y_label or (ys[0] if len(ys) == 1 else ""), data)
         self.ledger.charts.append(spec)
-        self.emit("chart", {"id": cid, "type": chart_type, "title": title, "query_id": q.id, "x": x, "y": ys,
+        self.emit("chart", {"id": cid, "chart_type": chart_type, "title": title, "query_id": q.id, "x": x, "y": ys,
                             "series": series, "x_label": spec.x_label, "y_label": spec.y_label, "data": data})
         return f"{cid} created ({chart_type}, {len(data)} points from {q.id}).", False
 

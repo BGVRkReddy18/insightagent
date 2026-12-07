@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* Dark mode follows <html data-theme="dark">, set before paint by the script in layout.tsx */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ design tokens */
+:root {
+  color-scheme: light;
+  --page: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --ink: #111318;
+  --ink-2: #4b5160;
+  --ink-3: #6b7280;
+  --line: rgba(17, 19, 24, 0.09);
+  --line-strong: rgba(17, 19, 24, 0.16);
+  --accent: #4f46e5;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --good: #0a7d1f;
+  --good-soft: rgba(10, 172, 35, 0.1);
+  --warn: #9a6200;
+  --warn-soft: rgba(251, 179, 21, 0.16);
+  --bad: #c42f30;
+  --bad-soft: rgba(220, 60, 61, 0.09);
+
+  /* chart chrome + validated categorical palette (dataviz reference palette, light) */
+  --chart-surface: #ffffff;
+  --chart-ink: #191919;
+  --chart-ink-2: #666666;
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0c;
+  --surface: #151517;
+  --surface-2: #1d1d20;
+  --ink: #ededee;
+  --ink-2: #b4b6bd;
+  --ink-3: #8b8e97;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --accent: #8b85ff;
+  --accent-ink: #0b0b0c;
+  --accent-soft: rgba(139, 133, 255, 0.13);
+  --good: #53c556;
+  --good-soft: rgba(83, 197, 86, 0.12);
+  --warn: #fbb315;
+  --warn-soft: rgba(251, 179, 21, 0.12);
+  --bad: #eb6263;
+  --bad-soft: rgba(235, 98, 99, 0.12);
+
+  --chart-surface: #151517;
+  --chart-ink: #efefef;
+  --chart-ink-2: #9c9c9c;
+  --chart-grid: #2b2b2e;
+  --chart-axis: #474747;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* subtle scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* SQL syntax colours (light / dark) */
+.sql-kw { color: #7c3aed; font-weight: 600; }
+.sql-fn { color: #0369a1; }
+.sql-str { color: #b45309; }
+.sql-num { color: #047857; }
+.sql-cm { color: var(--ink-3); font-style: italic; }
+[data-theme="dark"] .sql-kw { color: #c4b5fd; }
+[data-theme="dark"] .sql-fn { color: #7dd3fc; }
+[data-theme="dark"] .sql-str { color: #fcd34d; }
+[data-theme="dark"] .sql-num { color: #6ee7b7; }
+
+/* background grid used on the landing hero */
+.hero-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
