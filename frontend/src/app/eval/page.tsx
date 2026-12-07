@@ -79,8 +79,11 @@ export default function EvalPage() {
         query_id: "evaluation",
         x: "insight",
         y: systems.map((s) => s.name),
-        data: data.per_insight as Record<string, Cell>[],
-        x_label: "share of runs that found it",
+        // shares as percentages, so the axis reads 0-100%
+        data: data.per_insight.map((row) =>
+          Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === "number" ? Math.round(v * 100) : v])),
+        ) as Record<string, Cell>[],
+        y_label: "% of runs that found it",
       }
     : null;
 
@@ -109,6 +112,12 @@ export default function EvalPage() {
 
       {data?.available && best && (
         <>
+          {systems.some((s) => s.runs < s.planned_runs) && (
+            <div className="mt-8 rounded-xl border border-warn/30 bg-warn-soft p-4 text-sm text-ink">
+              <b>Preliminary.</b> Not every system has finished every case yet (see the runs column), so systems are
+              not yet compared on the same questions. Numbers will change as the free-tier runs complete.
+            </div>
+          )}
           <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
             <StatTile label="Planted problems found" value={pct(best.insight_recall)} hint={best.name} />
             <StatTile label="Answer-key numbers reported" value={pct(best.fact_recall)} hint="within tolerance" />
@@ -161,7 +170,6 @@ export default function EvalPage() {
               </dl>
             </Card>
           )}
-          {data.guardrails && <Guardrails g={data.guardrails} />}
           {data.generated_at && <p className="mt-4 text-xs text-ink-3">Generated {data.generated_at}</p>}
         </>
       )}

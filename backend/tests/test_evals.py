@@ -30,6 +30,14 @@ def test_insight_must_be_found_within_one_unit():
     assert not insight_found(None, NORTH)
 
 
+def test_negated_keyword_does_not_count():
+    # real case from a run: the model ruled the discount OUT, which must not count as finding it
+    denied = _report(("North fell in March", "a volume decline rather than a pricing or discounting issue", "insight"))
+    affirmed = _report(("North fell in March", "volume fell, not prices: the discount ended", "insight"))
+    assert not insight_found(denied, NORTH)
+    assert insight_found(affirmed, NORTH)
+
+
 def test_decoy_is_a_false_alarm_only_when_presented_as_a_problem():
     normal = _report(("December peak", "a normal holiday season pattern", "normal_pattern"))
     alarm = _report(("December spike", "an unusual holiday peak", "insight"))

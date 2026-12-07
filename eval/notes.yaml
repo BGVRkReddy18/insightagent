@@ -1,0 +1,19 @@
+# Notes published with the evaluation summary (written by hand after reading the reports).
+notes:
+  - >-
+    The benchmark runs within free-tier AI limits (about 20 requests per model per day), so results fill in
+    over several days. The table shows how many of the planned runs are done.
+  - >-
+    All scoring is done by code against SQL-computed answer keys, and every report was also read by a person.
+    One scoring bug found this way was fixed for all systems: a keyword used in a negation ("rather than a
+    discounting issue") no longer counts as finding that cause.
+  - >-
+    The missing-segment problem only counts if the report says the gaps all come from the Partner channel.
+    This rule was set before any results; reports that only noticed the missing values do not get the point.
+  - >-
+    Agent with gemini-3.5-flash-lite on the March drop: it found that the North region drove the decline, then
+    explicitly ruled out the discount (the true cause) because average order value looked stable. It sounds
+    convincing and is wrong, which is why every finding links to its SQL.
+  - >-
+    Without tools, the baseline mostly said it could not answer from a 60-row sample. Its few found items come
+    from the column profile (for example null counts and distinct order ids).

@@ -118,9 +118,30 @@ def run_eval(system: str, provider: LLMProvider, *, seeds: list[int], case_ids: 
     return {"done": done, "skipped": skipped, "live_calls": live_used, "stopped": stopped}
 
 
+def rescore(runs_dir: Path | None = None, datasets_dir: Path | None = None) -> int:
+    """Re-apply the current scoring rules to saved reports. No AI calls."""
+    runs_dir = runs_dir or EVAL_DIR / "runs"
+    cases = {c["id"]: c for c in load_cases()}
+    n = 0
+    for p in runs_dir.glob("*__*/*.json"):
+        r = json.loads(p.read_text(encoding="utf-8"))
+        case = cases.get(r["case_id"])
+        if case is None:
+            continue
+        r["score"] = score_case(case, load_answers(r["dataset"], r["seed"], datasets_dir), r.get("report")).to_dict()
+        p.write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
+        n += 1
+    return n
+
+
 # ------------------------------------------------------------------ aggregation
 def _ratio(n: float, d: float) -> float:
     return round(n / d, 4) if d else 0.0
+
+
+def _notes() -> list[str]:
+    p = EVAL_DIR / "notes.yaml"
+    return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("notes", []) if p.exists() else []
 
 
 def summarize(runs_dir: Path | None = None, guardrails: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -170,6 +191,7 @@ def summarize(runs_dir: Path | None = None, guardrails: dict[str, Any] | None = 
         "systems": systems,
         "per_insight": rows,
         "guardrails": guardrails,
+        "notes": _notes(),
         "definitions": {
             "insight_recall": "share of planted problems the report found (keyword match within one finding)",
             "fact_recall": "share of answer-key numbers that appear in the report within tolerance",

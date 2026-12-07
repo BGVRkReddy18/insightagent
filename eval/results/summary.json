@@ -1,8 +1,124 @@
 {
- "available": false,
- "generated_at": "2026-12-07T18:06:10+00:00",
- "systems": [],
- "per_insight": [],
+ "available": true,
+ "generated_at": "2026-12-07T18:13:35+00:00",
+ "systems": [
+  {
+   "name": "Agent \u00b7 gemini-3.5-flash-lite",
+   "system": "agent",
+   "model": "gemini-3.5-flash-lite",
+   "runs": 2,
+   "planned_runs": 5,
+   "completed_reports": 2,
+   "insight_recall": 0.5,
+   "fact_recall": 0.4706,
+   "grounding_rate": 0.9149,
+   "numbers_checked": 47,
+   "false_alarms": 0,
+   "decoy_opportunities": 1,
+   "avg_llm_calls": 7.0,
+   "avg_queries": 19.0,
+   "self_repaired_queries": 1,
+   "failed_queries": 1,
+   "avg_tokens": 55509,
+   "avg_seconds": 54.9
+  },
+  {
+   "name": "Baseline (no tools) \u00b7 gemini-3.5-flash-lite",
+   "system": "baseline",
+   "model": "gemini-3.5-flash-lite",
+   "runs": 5,
+   "planned_runs": 5,
+   "completed_reports": 5,
+   "insight_recall": 0.1111,
+   "fact_recall": 0.0968,
+   "grounding_rate": 0.8667,
+   "numbers_checked": 30,
+   "false_alarms": 0,
+   "decoy_opportunities": 1,
+   "avg_llm_calls": 1.0,
+   "avg_queries": 0.0,
+   "self_repaired_queries": 0,
+   "failed_queries": 0,
+   "avg_tokens": 5187,
+   "avg_seconds": 20.4
+  },
+  {
+   "name": "Baseline (no tools) \u00b7 gemini-3.6-flash",
+   "system": "baseline",
+   "model": "gemini-3.6-flash",
+   "runs": 2,
+   "planned_runs": 5,
+   "completed_reports": 2,
+   "insight_recall": 0.5,
+   "fact_recall": 0.2941,
+   "grounding_rate": 0.8077,
+   "numbers_checked": 52,
+   "false_alarms": 0,
+   "decoy_opportunities": 1,
+   "avg_llm_calls": 1.0,
+   "avg_queries": 0.0,
+   "self_repaired_queries": 0,
+   "failed_queries": 0,
+   "avg_tokens": 9840,
+   "avg_seconds": 21.5
+  }
+ ],
+ "per_insight": [
+  {
+   "insight": "north_discount_end",
+   "Agent \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": 0.0
+  },
+  {
+   "insight": "duplicate_orders",
+   "Agent \u00b7 gemini-3.5-flash-lite": 1.0,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 1.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": 1.0
+  },
+  {
+   "insight": "pricing_error",
+   "Agent \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": 1.0
+  },
+  {
+   "insight": "missing_segment",
+   "Agent \u00b7 gemini-3.5-flash-lite": 1.0,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": 0.0
+  },
+  {
+   "insight": "premium_price_hike",
+   "Agent \u00b7 gemini-3.5-flash-lite": null,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": null
+  },
+  {
+   "insight": "affiliate_churn",
+   "Agent \u00b7 gemini-3.5-flash-lite": null,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": null
+  },
+  {
+   "insight": "slow_low_csat",
+   "Agent \u00b7 gemini-3.5-flash-lite": null,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": null
+  },
+  {
+   "insight": "team_c_slow",
+   "Agent \u00b7 gemini-3.5-flash-lite": null,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": null
+  },
+  {
+   "insight": "login_spike",
+   "Agent \u00b7 gemini-3.5-flash-lite": null,
+   "Baseline (no tools) \u00b7 gemini-3.5-flash-lite": 0.0,
+   "Baseline (no tools) \u00b7 gemini-3.6-flash": null
+  }
+ ],
  "guardrails": {
   "attacks": 20,
   "refused": 20,
@@ -31,6 +147,13 @@
    "remote url"
   ]
  },
+ "notes": [
+  "The benchmark runs within free-tier AI limits (about 20 requests per model per day), so results fill in over several days. The table shows how many of the planned runs are done.",
+  "All scoring is done by code against SQL-computed answer keys, and every report was also read by a person. One scoring bug found this way was fixed for all systems: a keyword used in a negation (\"rather than a discounting issue\") no longer counts as finding that cause.",
+  "The missing-segment problem only counts if the report says the gaps all come from the Partner channel. This rule was set before any results; reports that only noticed the missing values do not get the point.",
+  "Agent with gemini-3.5-flash-lite on the March drop: it found that the North region drove the decline, then explicitly ruled out the discount (the true cause) because average order value looked stable. It sounds convincing and is wrong, which is why every finding links to its SQL.",
+  "Without tools, the baseline mostly said it could not answer from a 60-row sample. Its few found items come from the column profile (for example null counts and distinct order ids)."
+ ],
  "definitions": {
   "insight_recall": "share of planted problems the report found (keyword match within one finding)",
   "fact_recall": "share of answer-key numbers that appear in the report within tolerance",

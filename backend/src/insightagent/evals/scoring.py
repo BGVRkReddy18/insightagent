@@ -10,8 +10,11 @@ Definitions (also printed on the evaluation page):
 - false alarm:    a decoy (a normal pattern, e.g. a seasonal December peak) matched by a finding that is
                   NOT marked `normal_pattern`, or by a recommendation.
 
-Known limits: keyword matching can miss paraphrases ("ten-fold") and can accept a sentence that mentions the
-right words with the wrong conclusion. Results are spot-checked by reading reports.
+A keyword preceded by a negation in the same clause ("rather than a discounting issue") does not count.
+
+Known limits: keyword matching can miss paraphrases ("ten-fold") and can still accept a sentence that uses the
+right words with a wrong conclusion; a number can match a fact by coincidence when two quantities are close
+(e.g. a year-over-year change near the month-over-month one). Results are spot-checked by reading reports.
 """
 from __future__ import annotations
 
@@ -43,8 +46,22 @@ def report_text(report: dict[str, Any] | None) -> str:
     return "\n".join(t for _, t in report_units(report))
 
 
+NEGATION = re.compile(r"\b(not|no|never|nor|without|rather than|instead of|unrelated to|ruled? out|ruling out|"
+                      r"isn't|wasn't|aren't|weren't|doesn't|didn't|excluding)\b", re.IGNORECASE)
+
+
+def _keyword_hit(kw: str, text: str) -> bool:
+    """The pattern occurs at least once without a negation earlier in the same clause
+    ("...a volume decline rather than a discounting issue" does not count as naming the discount)."""
+    for m in re.finditer(kw, text, flags=re.IGNORECASE):
+        clause = re.split(r"[.;:!?]|, but|, while", text[max(0, m.start() - 80):m.start()])[-1]
+        if not NEGATION.search(clause):
+            return True
+    return False
+
+
 def unit_matches(text: str, keywords: list[str], min_keywords: int) -> bool:
-    hits = sum(1 for kw in keywords if re.search(kw, text, flags=re.IGNORECASE))
+    hits = sum(1 for kw in keywords if _keyword_hit(kw, text))
     return hits >= min(min_keywords, len(keywords))
 
 

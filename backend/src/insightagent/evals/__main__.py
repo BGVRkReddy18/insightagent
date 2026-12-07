@@ -7,7 +7,7 @@ import sys
 
 from insightagent.config import REPO_ROOT, get_settings
 from insightagent.evals.guardrails import run_guardrails
-from insightagent.evals.harness import EVAL_DIR, SYSTEMS, eval_dataset, run_eval, summarize
+from insightagent.evals.harness import EVAL_DIR, SYSTEMS, eval_dataset, rescore, run_eval, summarize
 
 
 def _provider(model: str):
@@ -37,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--cases", nargs="*", help="case ids (default: all)")
     r.add_argument("--max-calls", type=int, default=18, help="live AI calls allowed in this session")
     r.add_argument("--force", action="store_true", help="re-score cases that already have results")
+    sub.add_parser("rescore", help="re-apply the scoring rules to saved reports (no AI calls)")
     sub.add_parser("summary", help="write eval/results/summary.json")
     a = ap.parse_args(argv)
 
@@ -52,6 +53,9 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "run":
         run_eval(a.system, _provider(a.model), seeds=a.seeds, case_ids=a.cases, max_live_calls=a.max_calls,
                  force=a.force)
+        return 0
+    if a.cmd == "rescore":
+        print(f"re-scored {rescore()} saved results")
         return 0
     if a.cmd == "summary":
         gpath = EVAL_DIR / "results" / "guardrails.json"
