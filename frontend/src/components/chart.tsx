@@ -129,7 +129,7 @@ export function buildOption(spec: ChartSpec, th: Theme): EChartsOption {
   return {
     color: th.series,
     animationDuration: 500,
-    grid: { left: 8, right: 24, top: multi ? 40 : 28, bottom: (spec.x_label && !horizontal) || (horizontal && !multi && spec.y_label) ? 28 : 8, containLabel: true },
+    grid: { left: 8, right: isBar ? 24 : 56, top: multi ? 40 : 28, bottom: (spec.x_label && !horizontal) || (horizontal && !multi && spec.y_label) ? 28 : 8, containLabel: true },
     legend: multi ? { top: 0, left: 0, textStyle: { color: th.ink2 }, icon: isBar ? "roundRect" : "circle", itemWidth: 10, itemHeight: 10 } : undefined,
     tooltip: { ...tooltipBase, trigger: "axis", axisPointer: { type: isBar ? "shadow" : "line", lineStyle: { color: th.axis }, shadowStyle: { color: "rgba(127,127,127,0.08)" } } },
     xAxis: horizontal ? valAxis : catAxis,
