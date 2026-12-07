@@ -1,0 +1,40 @@
+[
+  {
+    "key": "shopco",
+    "file": "shopco.csv",
+    "table_name": "shopco_sales.csv",
+    "title": "ShopCo online sales",
+    "description": "Two years of online-retail order lines (Jul 2024 - Jun 2026): region, channel, product, price, discount, returns.",
+    "synthetic": true,
+    "questions": [
+      "Why did revenue drop in March 2026? Give me a report.",
+      "Are there any data quality problems I should know about?",
+      "What happened to Electronics returns in 2026?"
+    ]
+  },
+  {
+    "key": "subscriptions",
+    "file": "subscriptions.csv",
+    "table_name": "subscriptions.csv",
+    "title": "SaaS subscriptions",
+    "description": "Subscriptions with plan, price, country, acquisition channel and churn date (Jan 2024 - Jun 2026).",
+    "synthetic": true,
+    "questions": [
+      "Why did churn increase in early 2026?",
+      "Which acquisition channel brings the lowest-quality customers?",
+      "How many subscribers do we have in the United States?"
+    ]
+  },
+  {
+    "key": "tickets",
+    "file": "tickets.csv",
+    "table_name": "support_tickets.csv",
+    "title": "Customer support tickets",
+    "description": "Support tickets with category, team, app version, response times and satisfaction scores (Jul 2025 - Jun 2026).",
+    "synthetic": true,
+    "questions": [
+      "Why did ticket volume spike in March 2026?",
+      "Which team is underperforming and does it affect customer satisfaction?"
+    ]
+  }
+]

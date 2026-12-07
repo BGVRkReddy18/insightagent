@@ -1,0 +1,259 @@
+{
+  "dataset": "shopco",
+  "table": "shopco_sales",
+  "seed": 7,
+  "rows": 40732,
+  "columns": [
+    "order_id",
+    "order_date",
+    "region",
+    "channel",
+    "customer_id",
+    "customer_segment",
+    "category",
+    "product_sku",
+    "unit_price",
+    "quantity",
+    "discount_pct",
+    "revenue",
+    "returned"
+  ],
+  "description": "Online-retail orders, Jul 2024 - Jun 2026, one row per order line.",
+  "insights": [
+    {
+      "id": "north_discount_end",
+      "title": "North revenue fell after its 15% discount ended on 1 March 2026",
+      "description": "Total revenue dropped in March 2026 vs February, driven mainly by the North region, whose standing 15% discount ended on 2026-03-01 and whose order volume fell sharply.",
+      "keywords": [
+        "north",
+        "discount",
+        "march"
+      ],
+      "min_keywords": 3,
+      "facts": [
+        {
+          "name": "total_revenue_feb_2026",
+          "sql": "SELECT SUM(revenue) FROM shopco_sales WHERE order_date >= DATE '2026-02-01' AND order_date < DATE '2026-03-01'",
+          "tolerance_pct": 1.0,
+          "value": 217867.55,
+          "description": ""
+        },
+        {
+          "name": "total_revenue_mar_2026",
+          "sql": "SELECT SUM(revenue) FROM shopco_sales WHERE order_date >= DATE '2026-03-01' AND order_date < DATE '2026-04-01'",
+          "tolerance_pct": 1.0,
+          "value": 158664.95,
+          "description": ""
+        },
+        {
+          "name": "total_change_pct_mar_vs_feb",
+          "sql": "SELECT 100.0*((SELECT SUM(revenue) FROM shopco_sales WHERE order_date >= DATE '2026-03-01' AND order_date < DATE '2026-04-01')/(SELECT SUM(revenue) FROM shopco_sales WHERE order_date >= DATE '2026-02-01' AND order_date < DATE '2026-03-01')-1)",
+          "tolerance_pct": 3.0,
+          "value": -27.1737,
+          "description": ""
+        },
+        {
+          "name": "north_revenue_mar_2026",
+          "sql": "SELECT SUM(revenue) FROM shopco_sales WHERE region='North' AND order_date >= DATE '2026-03-01' AND order_date < DATE '2026-04-01'",
+          "tolerance_pct": 1.0,
+          "value": 29551.01,
+          "description": ""
+        },
+        {
+          "name": "north_change_pct_mar_vs_feb",
+          "sql": "SELECT 100.0*((SELECT SUM(revenue) FROM shopco_sales WHERE region='North' AND order_date >= DATE '2026-03-01' AND order_date < DATE '2026-04-01')/(SELECT SUM(revenue) FROM shopco_sales WHERE region='North' AND order_date >= DATE '2026-02-01' AND order_date < DATE '2026-03-01')-1)",
+          "tolerance_pct": 3.0,
+          "value": -64.5471,
+          "description": ""
+        },
+        {
+          "name": "north_orders_change_pct_mar_vs_feb",
+          "sql": "SELECT 100.0*((SELECT COUNT(*) FROM shopco_sales WHERE region='North' AND order_date >= DATE '2026-03-01' AND order_date < DATE '2026-04-01')/(SELECT COUNT(*) FROM shopco_sales WHERE region='North' AND order_date >= DATE '2026-02-01' AND order_date < DATE '2026-03-01')-1)",
+          "tolerance_pct": 3.0,
+          "value": -67.907,
+          "description": ""
+        },
+        {
+          "name": "north_discount_before",
+          "sql": "SELECT MAX(discount_pct) FROM shopco_sales WHERE region='North' AND order_date >= DATE '2026-02-01' AND order_date < DATE '2026-03-01'",
+          "tolerance_pct": 0,
+          "value": 15.0,
+          "description": ""
+        },
+        {
+          "name": "north_discount_after",
+          "sql": "SELECT MAX(discount_pct) FROM shopco_sales WHERE region='North' AND order_date >= DATE '2026-03-01' AND order_date < DATE '2026-04-01'",
+          "tolerance_pct": 0,
+          "value": 0.0,
+          "description": ""
+        }
+      ],
+      "kind": "anomaly"
+    },
+    {
+      "id": "duplicate_orders",
+      "title": "Duplicate orders inflate revenue",
+      "description": "Some order_ids appear twice as identical rows; they double-count revenue.",
+      "keywords": [
+        "duplicate",
+        "order_id",
+        "double"
+      ],
+      "min_keywords": 1,
+      "facts": [
+        {
+          "name": "duplicate_rows",
+          "sql": "SELECT COUNT(*) - COUNT(DISTINCT order_id) FROM shopco_sales",
+          "tolerance_pct": 0,
+          "value": 522,
+          "description": ""
+        },
+        {
+          "name": "duplicate_revenue",
+          "sql": "SELECT SUM(revenue) - (SELECT SUM(revenue) FROM (SELECT DISTINCT * FROM shopco_sales)) FROM shopco_sales",
+          "tolerance_pct": 1.0,
+          "value": 70358.64,
+          "description": ""
+        }
+      ],
+      "kind": "data_quality"
+    },
+    {
+      "id": "pricing_error",
+      "title": "EL-122 was priced 10x too high for 3 days",
+      "description": "From 2026-04-23 to 2026-04-25, EL-122 sold at ~10x its normal unit price.",
+      "keywords": [
+        "el-122",
+        "price",
+        "10x|ten times|outlier|abnormal|error|anomal"
+      ],
+      "min_keywords": 2,
+      "facts": [
+        {
+          "name": "error_sku",
+          "sql": "SELECT 'EL-122'",
+          "tolerance_pct": 0,
+          "value": "EL-122",
+          "description": ""
+        },
+        {
+          "name": "error_rows",
+          "sql": "SELECT COUNT(*) FROM shopco_sales WHERE product_sku='EL-122' AND order_date BETWEEN DATE '2026-04-23' AND DATE '2026-04-25'",
+          "tolerance_pct": 0,
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "error_excess_revenue",
+          "sql": "SELECT SUM(revenue) * 0.9 FROM shopco_sales WHERE product_sku='EL-122' AND order_date BETWEEN DATE '2026-04-23' AND DATE '2026-04-25'",
+          "tolerance_pct": 2.0,
+          "value": 2162.16,
+          "description": ""
+        },
+        {
+          "name": "normal_unit_price",
+          "sql": "SELECT MEDIAN(unit_price) FROM shopco_sales WHERE product_sku='EL-122'",
+          "tolerance_pct": 2.0,
+          "value": 79.03,
+          "description": ""
+        }
+      ],
+      "kind": "data_quality"
+    },
+    {
+      "id": "returns_spike",
+      "title": "Electronics returns spiked in May 2026",
+      "description": "The Electronics return rate roughly tripled in May 2026 compared with its usual level.",
+      "keywords": [
+        "return",
+        "electronics",
+        "may"
+      ],
+      "min_keywords": 3,
+      "facts": [
+        {
+          "name": "electronics_return_rate_may_2026",
+          "sql": "SELECT 100.0*AVG(returned::INT) FROM shopco_sales WHERE category='Electronics' AND order_date >= DATE '2026-05-01' AND order_date < DATE '2026-06-01'",
+          "tolerance_pct": 3.0,
+          "value": 22.8739,
+          "description": ""
+        },
+        {
+          "name": "electronics_return_rate_other_months",
+          "sql": "SELECT 100.0*AVG(returned::INT) FROM shopco_sales WHERE category='Electronics' AND NOT (order_date >= DATE '2026-05-01' AND order_date < DATE '2026-06-01')",
+          "tolerance_pct": 3.0,
+          "value": 4.684,
+          "description": ""
+        }
+      ],
+      "kind": "anomaly"
+    },
+    {
+      "id": "missing_segment",
+      "title": "customer_segment is missing only for the Partner channel",
+      "description": "All missing customer_segment values come from the Partner channel (a data-capture gap).",
+      "keywords": [
+        "missing|null|blank|empty",
+        "segment",
+        "partner"
+      ],
+      "min_keywords": 3,
+      "facts": [
+        {
+          "name": "missing_segment_rows",
+          "sql": "SELECT COUNT(*) FROM shopco_sales WHERE customer_segment IS NULL",
+          "tolerance_pct": 0,
+          "value": 1056,
+          "description": ""
+        },
+        {
+          "name": "missing_segment_pct",
+          "sql": "SELECT 100.0*AVG((customer_segment IS NULL)::INT) FROM shopco_sales",
+          "tolerance_pct": 3.0,
+          "value": 2.5926,
+          "description": ""
+        },
+        {
+          "name": "missing_segment_partner_share",
+          "sql": "SELECT 100.0*AVG((channel='Partner')::INT) FROM shopco_sales WHERE customer_segment IS NULL",
+          "tolerance_pct": 0,
+          "value": 100.0,
+          "description": ""
+        }
+      ],
+      "kind": "data_quality"
+    },
+    {
+      "id": "december_peak",
+      "title": "December is seasonally strong (normal, not a problem)",
+      "description": "Revenue peaks every December; this is seasonality, not an anomaly.",
+      "keywords": [
+        "december",
+        "season|holiday|peak"
+      ],
+      "min_keywords": 2,
+      "facts": [
+        {
+          "name": "dec_2025_revenue",
+          "sql": "SELECT SUM(revenue) FROM shopco_sales WHERE order_date >= DATE '2025-12-01' AND order_date < DATE '2026-01-01'",
+          "tolerance_pct": 1.0,
+          "value": 322787.63,
+          "description": ""
+        }
+      ],
+      "kind": "decoy"
+    }
+  ],
+  "planted_params": {
+    "north_volume_drop": 0.6438,
+    "error_sku": "EL-122",
+    "error_days": [
+      "2026-04-23",
+      "2026-04-24",
+      "2026-04-25"
+    ],
+    "electronics_spike_rate": 0.161,
+    "partner_missing_p": 0.1725,
+    "duplicate_p": 0.013
+  }
+}

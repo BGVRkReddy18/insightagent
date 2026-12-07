@@ -1,0 +1,121 @@
+{
+  "dataset": "tickets",
+  "table": "support_tickets",
+  "seed": 7,
+  "rows": 13085,
+  "columns": [
+    "ticket_id",
+    "created_at",
+    "category",
+    "priority",
+    "team",
+    "app_version",
+    "first_response_hours",
+    "resolution_hours",
+    "csat"
+  ],
+  "description": "Support tickets, Jul 2025 - Jun 2026.",
+  "insights": [
+    {
+      "id": "login_spike",
+      "title": "Login tickets spiked after the 4.2.0 release",
+      "description": "For the 14 days after version 4.2.0 shipped on 2026-03-10, Login tickets roughly tripled.",
+      "keywords": [
+        "login",
+        "4.2|release|version",
+        "spike|increase|jump|rose|surge"
+      ],
+      "min_keywords": 3,
+      "facts": [
+        {
+          "name": "release_date",
+          "sql": "SELECT CAST(MIN(created_at) AS DATE) FROM support_tickets WHERE app_version='4.2.0'",
+          "tolerance_pct": 0,
+          "value": "2026-03-10",
+          "description": ""
+        },
+        {
+          "name": "login_tickets_14d_after",
+          "sql": "SELECT COUNT(*) FROM support_tickets WHERE category='Login' AND created_at >= DATE '2026-03-10' AND created_at < DATE '2026-03-24'",
+          "tolerance_pct": 0,
+          "value": 258,
+          "description": ""
+        },
+        {
+          "name": "login_tickets_14d_before",
+          "sql": "SELECT COUNT(*) FROM support_tickets WHERE category='Login' AND created_at >= DATE '2026-02-24' AND created_at < DATE '2026-03-10'",
+          "tolerance_pct": 0,
+          "value": 105,
+          "description": ""
+        }
+      ],
+      "kind": "anomaly"
+    },
+    {
+      "id": "team_c_slow",
+      "title": "Team C responds much more slowly",
+      "description": "Team C's median first response time is several times that of Teams A and B.",
+      "keywords": [
+        "team c",
+        "response|slow|sla"
+      ],
+      "min_keywords": 2,
+      "facts": [
+        {
+          "name": "team_c_median_first_response_h",
+          "sql": "SELECT MEDIAN(first_response_hours) FROM support_tickets WHERE team='Team C'",
+          "tolerance_pct": 3.0,
+          "value": 27.6,
+          "description": ""
+        },
+        {
+          "name": "other_teams_median_first_response_h",
+          "sql": "SELECT MEDIAN(first_response_hours) FROM support_tickets WHERE team<>'Team C'",
+          "tolerance_pct": 3.0,
+          "value": 6.0,
+          "description": ""
+        },
+        {
+          "name": "team_c_pct_over_24h",
+          "sql": "SELECT 100.0*AVG((first_response_hours > 24)::INT) FROM support_tickets WHERE team='Team C'",
+          "tolerance_pct": 3.0,
+          "value": 60.3788,
+          "description": ""
+        }
+      ],
+      "kind": "anomaly"
+    },
+    {
+      "id": "slow_low_csat",
+      "title": "Slow first responses (>24h) get much lower CSAT",
+      "description": "Average CSAT is far lower for tickets whose first response took more than 24 hours.",
+      "keywords": [
+        "csat|satisfaction",
+        "24|slow|late|response time"
+      ],
+      "min_keywords": 2,
+      "facts": [
+        {
+          "name": "csat_fast",
+          "sql": "SELECT AVG(csat) FROM support_tickets WHERE first_response_hours <= 24",
+          "tolerance_pct": 2.0,
+          "value": 4.1278,
+          "description": ""
+        },
+        {
+          "name": "csat_slow",
+          "sql": "SELECT AVG(csat) FROM support_tickets WHERE first_response_hours > 24",
+          "tolerance_pct": 2.0,
+          "value": 2.2948,
+          "description": ""
+        }
+      ],
+      "kind": "anomaly"
+    }
+  ],
+  "planted_params": {
+    "release_date": "2026-03-10",
+    "login_spike_multiplier": 2.986,
+    "team_c_median_target_h": 27.73
+  }
+}

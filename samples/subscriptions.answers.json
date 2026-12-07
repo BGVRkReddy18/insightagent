@@ -1,0 +1,121 @@
+{
+  "dataset": "subscriptions",
+  "table": "subscriptions",
+  "seed": 7,
+  "rows": 8554,
+  "columns": [
+    "subscription_id",
+    "customer_id",
+    "signup_date",
+    "plan",
+    "monthly_price",
+    "country",
+    "acquisition_channel",
+    "churned",
+    "churn_date"
+  ],
+  "description": "SaaS subscriptions, signups Jan 2024 - May 2026, observed to Jun 2026.",
+  "insights": [
+    {
+      "id": "premium_price_hike",
+      "title": "Premium churn jumped after the Feb-2026 price increase",
+      "description": "Premium monthly price rose from 19.99 to 24.99 on 2026-02-01 and Premium cancellations rose sharply in Feb-Apr 2026.",
+      "keywords": [
+        "premium",
+        "price",
+        "churn|cancel"
+      ],
+      "min_keywords": 3,
+      "facts": [
+        {
+          "name": "premium_churns_feb_apr_2026",
+          "sql": "SELECT COUNT(*) FROM subscriptions WHERE plan='Premium' AND churn_date >= DATE '2026-02-01' AND churn_date < DATE '2026-05-01'",
+          "tolerance_pct": 0,
+          "value": 292,
+          "description": ""
+        },
+        {
+          "name": "premium_churns_nov_jan_prior",
+          "sql": "SELECT COUNT(*) FROM subscriptions WHERE plan='Premium' AND churn_date >= DATE '2025-11-01' AND churn_date < DATE '2026-02-01'",
+          "tolerance_pct": 0,
+          "value": 114,
+          "description": ""
+        },
+        {
+          "name": "premium_new_price",
+          "sql": "SELECT MAX(monthly_price) FROM subscriptions WHERE plan='Premium'",
+          "tolerance_pct": 0,
+          "value": 24.99,
+          "description": ""
+        },
+        {
+          "name": "premium_old_price",
+          "sql": "SELECT MIN(monthly_price) FROM subscriptions WHERE plan='Premium'",
+          "tolerance_pct": 0,
+          "value": 19.99,
+          "description": ""
+        }
+      ],
+      "kind": "anomaly"
+    },
+    {
+      "id": "affiliate_churn",
+      "title": "Affiliate customers cancel within 30 days far more often",
+      "description": "A large share of Affiliate-channel subscriptions churn within their first 30 days.",
+      "keywords": [
+        "affiliate",
+        "30 days|first month|early|quickly"
+      ],
+      "min_keywords": 2,
+      "facts": [
+        {
+          "name": "affiliate_30d_churn_pct",
+          "sql": "SELECT 100.0*AVG(COALESCE(churn_date < signup_date + INTERVAL 30 DAY, false)::INT) FROM subscriptions WHERE acquisition_channel='Affiliate'",
+          "tolerance_pct": 3.0,
+          "value": 39.2218,
+          "description": ""
+        },
+        {
+          "name": "other_30d_churn_pct",
+          "sql": "SELECT 100.0*AVG(COALESCE(churn_date < signup_date + INTERVAL 30 DAY, false)::INT) FROM subscriptions WHERE acquisition_channel<>'Affiliate'",
+          "tolerance_pct": 5.0,
+          "value": 2.3249,
+          "description": ""
+        }
+      ],
+      "kind": "anomaly"
+    },
+    {
+      "id": "country_labels",
+      "title": "'United States', 'USA' and 'US' are the same country",
+      "description": "The country column labels the United States three different ways, splitting US totals.",
+      "keywords": [
+        "usa|\\bus\\b",
+        "united states",
+        "inconsistent|same country|duplicate label|standardi|merge"
+      ],
+      "min_keywords": 2,
+      "facts": [
+        {
+          "name": "us_label_variants",
+          "sql": "SELECT COUNT(DISTINCT country) FROM subscriptions WHERE country IN ('United States','USA','US')",
+          "tolerance_pct": 0,
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "us_total_subscriptions",
+          "sql": "SELECT COUNT(*) FROM subscriptions WHERE country IN ('United States','USA','US')",
+          "tolerance_pct": 0,
+          "value": 3232,
+          "description": ""
+        }
+      ],
+      "kind": "data_quality"
+    }
+  ],
+  "planted_params": {
+    "premium_churn_multiplier": 4.724,
+    "affiliate_early_churn_p": 0.377
+  }
+}

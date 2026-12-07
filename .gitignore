@@ -1,0 +1,35 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Top-level runtime folders (leading "/" so source folders with the same name are NOT hidden) ---
+/data/
+/.cache/
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# --- Eval raw outputs (summaries in eval/results/ ARE committed) ---
+/eval/runs/
+/eval/datasets/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
